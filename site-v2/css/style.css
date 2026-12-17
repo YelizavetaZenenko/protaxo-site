@@ -265,8 +265,10 @@ h1 .l3 { color: var(--signal); }
   position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px;
   background: repeating-linear-gradient(90deg, rgb(255 255 255 / .55) 0 26px, transparent 26px 50px);
 }
-.road-done { position: absolute; left: 0; bottom: 0; height: 6px; width: var(--tx, 100%); background: var(--signal); }
-.truck { position: absolute; top: 50%; left: 0; width: 96px; height: 48px; margin-top: -26px; transform: translateX(var(--truck-x, calc(100% * 0))); }
+.road-done { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--signal); transform: scaleX(var(--pf, 1)); transform-origin: left center; }
+.truck { position: absolute; top: 50%; left: 0; width: 96px; height: 48px; margin-top: -26px; transform: translateX(var(--truck-x, 0)); }
+/* короткий розгін і гальмування, щоб рух за прокручуванням не смикався */
+.route.live .truck, .route.live .road-done { transition: transform .35s cubic-bezier(.25, .8, .35, 1); }
 .stops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: none; }
 .stop { position: relative; padding: 0 22px 8px; text-align: center; }
 .stop::before { content: ""; position: absolute; top: 0; left: 50%; width: 3px; height: 22px; margin-left: -1.5px; background: var(--ink); }
@@ -295,7 +297,7 @@ h1 .l3 { color: var(--signal); }
   .road { height: auto; grid-row: 2; }
   .lane { left: 50%; right: auto; top: 0; bottom: 0; width: 4px; height: auto; margin: 0 0 0 -2px;
     background: repeating-linear-gradient(180deg, rgb(255 255 255 / .55) 0 22px, transparent 22px 42px); }
-  .road-done { left: auto; right: 0; top: 0; bottom: auto; width: 5px; height: var(--ty, 100%); }
+  .road-done { left: auto; right: 0; top: 0; bottom: auto; width: 5px; height: 100%; transform: scaleY(var(--pf, 1)); transform-origin: center top; }
   .truck { left: 50%; top: 0; width: 72px; height: 36px; margin: 0 0 0 -36px; transform: translateY(var(--truck-y, 0)) rotate(90deg); }
   .stops { grid-row: 2; grid-template-columns: 1fr; }
   .stop { text-align: left; padding: 0 0 30px calc(var(--marker) + 16px); min-height: var(--marker); }
