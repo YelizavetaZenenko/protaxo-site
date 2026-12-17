@@ -17,3 +17,4 @@ site-v2/errors/
 site-v2/sitemap.xml
 site-v2/shop.html
 site-v2/shop/
+__pycache__/
