@@ -287,17 +287,18 @@ h1 .l3 { color: var(--signal); }
 .qr-svg .dot-k { fill: var(--ink); }
 .qr-svg .dash { fill: var(--ink); stroke: var(--ink); stroke-width: 4; }
 .qr-svg .vent { stroke: #2c4652; stroke-width: 6; stroke-linecap: round; }
-.qr-svg .tacho { fill: #dfe5e3; stroke: #0a1418; stroke-width: 3; }
-.qr-svg .t-lcd { fill: var(--signal); font-size: 12px; font-weight: 700; }
-.qr-svg .btn { fill: #93a3a3; stroke: #0a1418; stroke-width: 2; }
-.qr-svg .slot { fill: #5c7480; }
 .qr-svg .stk { transform: rotate(-3deg); transform-box: fill-box; transform-origin: center; }
 .qr-svg .stk-shadow { fill: rgb(0 0 0 / .35); }
-.qr-svg .stk-body { fill: #fff; stroke: #111; stroke-width: 3; }
-.qr-svg .t-stk { fill: #111; font: 900 19px var(--f-display); letter-spacing: .02em; }
-.qr-svg .stk-line { stroke: #111; stroke-width: 2.5; }
-.qr-svg .t-k { fill: #4e5d63; font-size: 12px; font-family: var(--f-body, "Golos Text", sans-serif); }
-.qr-svg .t-v { fill: #111; font-size: 12px; font-weight: 700; }
+.qr-svg .stk-edge { fill: none; stroke: #111; stroke-width: 2; }
+/* наклейка за зразком: чорний друк на білому, як термоетикетка */
+.qr-svg .lbl text { fill: #111; font-family: "DejaVu Sans", Verdana, Arial, sans-serif; font-weight: 700; }
+.qr-svg .l-brand { font-size: 40px; letter-spacing: -.02em; }
+.qr-svg .l-sub { font-size: 12.5px; }
+.qr-svg .l-addr { font-size: 15px; font-weight: 400 !important; }
+.qr-svg .l-no { font-size: 38px; }
+.qr-svg .l-row { font-size: 19px; }
+.qr-svg .lbl-arc { fill: none; stroke: #111; stroke-width: 3.4; stroke-linecap: round; }
+.qr-svg .lbl-needle { stroke: #111; stroke-width: 2.6; stroke-linecap: round; }
 .qr-svg .scanline { fill: var(--signal); opacity: 0; }
 .qr-svg .beam { fill: rgb(25 168 23 / .22); stroke: var(--signal); stroke-width: 2.5; stroke-dasharray: 7 6; stroke-linejoin: round; }
 .qr-svg .ph-body { fill: var(--ink); stroke: #000; stroke-width: 3; }
@@ -309,12 +310,9 @@ h1 .l3 { color: var(--signal); }
 .qr-svg .t-valid { fill: var(--ink); font: 900 15px var(--f-display); letter-spacing: .03em; }
 .qr-svg .t-lbl { fill: #4e5d63; font-size: 8.5px; }
 .qr-svg .ph-bar { fill: #c3ccc9; }
-.qr-svg .tag-arrow { stroke: var(--ink); stroke-width: 3; }
 .qr-svg .sleeve { fill: var(--ink); stroke: #000; stroke-width: 3; }
 .qr-svg .cuff { fill: none; stroke: var(--signal); stroke-width: 8; stroke-linecap: round; }
 .qr-svg .hand, .qr-svg .thumb { fill: #f4c49c; stroke: #111; stroke-width: 3.5; stroke-linejoin: round; }
-.qr-svg .tag-bg { fill: var(--signal); stroke: var(--ink); stroke-width: 3; }
-.qr-svg .t-tag { fill: var(--ink); font-size: 12px; font-weight: 700; }
 
 @media (prefers-reduced-motion: no-preference) {
   .qr-scene.in .phone { animation: q-phone .7s var(--ease-back) .1s backwards; }
@@ -324,11 +322,10 @@ h1 .l3 { color: var(--signal); }
   .qr-scene.in .t-valid { animation: q-fade .3s var(--ease-out) 3.1s backwards; }
   .qr-scene.in .row { animation: q-row .35s var(--ease-out) backwards; animation-delay: calc(3.2s + var(--i) * 90ms); }
   .qr-scene.in .spark { animation: q-pop .5s var(--ease-back) 3.3s backwards; transform-box: fill-box; transform-origin: center; }
-  .qr-scene.in .tag { animation: q-fade .4s var(--ease-out) .4s backwards; }
 }
 @keyframes q-phone { from { transform: translate(-60px, 50px) rotate(-8deg); opacity: 0; } }
 @keyframes q-fade { from { opacity: 0; } }
-@keyframes q-scan { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 1; transform: translateY(88px); } }
+@keyframes q-scan { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 1; transform: translateY(152px); } }
 @keyframes q-pop { from { transform: scale(0); } }
 @keyframes q-row { from { opacity: 0; transform: translateX(10px); } }
 @media (max-width: 900px) { .qr-grid { grid-template-columns: 1fr; } }
