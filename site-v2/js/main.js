@@ -137,7 +137,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.tile, .extras li, .price-group, .doc-rows li, .card').forEach(el => {
+  document.querySelectorAll('.tile, .extras li, .price-group, .doc-rows li, .card, .qr-scene').forEach(el => {
     el.classList.add('reveal');
     el.style.setProperty('--d', [...el.parentElement.children].indexOf(el) * 60 + 'ms');
     io.observe(el);
