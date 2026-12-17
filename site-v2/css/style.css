@@ -462,3 +462,61 @@ body:has(.viewer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Помилки тахографів: список, пошук, фільтри ---------- */
+.btn-ghost-dark { color: var(--ink); border-color: var(--ink); }
+.btn-ghost-dark:hover { background: var(--ink); color: var(--white); }
+.e-tools {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: end;
+  padding: 20px; background: var(--white); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--signal);
+}
+.e-field { display: grid; gap: 6px; }
+.e-field > span { font: 500 .78rem var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--green-dark); }
+.e-field input, .e-field select {
+  width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 0;
+  background: var(--paper); color: var(--ink); font: 500 1rem var(--f-body, "Golos Text", sans-serif);
+}
+.e-field select { appearance: none; padding-right: 40px; cursor: pointer;
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23021b26' stroke-width='2.6'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center / 18px no-repeat; }
+.e-field input:focus-visible, .e-field select:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.e-reset { min-height: 48px; }
+.e-count { margin: 26px 0 14px; font: 500 .85rem var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--on-paper-muted); }
+.e-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.e-card a {
+  display: grid; gap: 10px; height: 100%; padding: 18px 20px; background: var(--white); border: 2px solid var(--ink);
+  transition: transform .15s var(--ease-out), box-shadow .15s var(--ease-out);
+}
+.e-card a:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--signal); }
+.e-code { justify-self: start; padding: 4px 10px; background: var(--ink); color: var(--signal); font: 700 1rem var(--f-mono); }
+.e-code-none { background: transparent; color: var(--on-paper-muted); border: 1px dashed var(--on-paper-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+.e-title { font: 900 1.55rem/1 var(--f-display); text-transform: uppercase; color: var(--ink); }
+.e-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.e-meta span { padding: 3px 8px; border: 1px solid rgb(2 27 38 / .25); font-size: .82rem; color: var(--on-paper-muted); }
+.e-card[hidden] { display: none; }
+.e-empty { margin-top: 10px; padding: 18px 20px; border-left: 4px solid var(--signal); background: var(--white); font-weight: 600; }
+.e-empty a { color: var(--green-dark); }
+@media (max-width: 900px) { .e-tools { grid-template-columns: 1fr 1fr; } .e-q { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .e-tools { grid-template-columns: 1fr; padding: 16px; } }
+
+/* сторінка окремої помилки */
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font: 500 .85rem var(--f-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--on-paper-muted); }
+.crumbs a { color: var(--green-dark); border-bottom: 1px solid currentColor; }
+.e-page .sec-head h1 { font-size: clamp(2.6rem, 6vw, 5.4rem); }
+.e-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.e-article h2 { margin: 30px 0 12px; font-size: clamp(1.8rem, 2.6vw, 2.3rem); }
+.e-article h2:first-child { margin-top: 0; }
+.e-article p { max-width: 68ch; font-size: 1.08rem; margin-bottom: 10px; }
+.e-points { list-style: none; display: grid; gap: 0; max-width: 68ch; border-top: 1px solid rgb(2 27 38 / .18); }
+.e-points li { position: relative; padding: 12px 0 12px 24px; border-bottom: 1px solid rgb(2 27 38 / .18); font-size: 1.05rem; }
+.e-points li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 10px; height: 10px; background: var(--signal); box-shadow: 2px 2px 0 var(--ink); }
+.e-visit { margin-top: 24px; padding: 16px 18px; background: var(--ink); color: var(--white); border-left: 6px solid var(--signal); }
+.e-facts { position: sticky; top: calc(var(--bar) + 20px); display: grid; gap: 14px; padding: 22px; background: var(--white); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--signal); }
+.e-facts dl { display: grid; gap: 12px; }
+.e-facts dt { font: 500 .75rem var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--green-dark); }
+.e-facts dd { font-weight: 600; }
+.e-facts .mono { font: 700 1.2rem var(--f-mono); }
+.e-back { font: 500 .85rem var(--f-mono); text-transform: uppercase; color: var(--green-dark); min-height: 44px; display: inline-flex; align-items: center; }
+.e-related { margin-top: clamp(48px, 6vw, 80px); }
+.e-related h2 { font-size: clamp(2rem, 3.4vw, 3rem); margin-bottom: 18px; }
+@media (max-width: 900px) { .e-grid { grid-template-columns: 1fr; } .e-facts { position: static; } }
+.e-facts .btn-signal:hover, .paper .btn-signal:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }

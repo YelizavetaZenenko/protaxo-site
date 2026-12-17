@@ -6,7 +6,7 @@
 
 const PRICES = [
   { id: 'calibration', title: 'Калібрування', open: true, rows: [
-    ['Аналоговий тахограф', '2 000 грн'],
+    ['Аналоговий тахограф', '1 800 грн'],
     ['Цифровий тахограф', '2 400 грн'],
     ['Смарт-тахограф (Smart 1 / Smart 2)', '5 100 грн'],
   ]},
@@ -14,9 +14,8 @@ const PRICES = [
     ['Оновлення програмного забезпечення смарт-тахографа', '4 200 грн'],
   ]},
   { id: 'reading', title: 'Зчитування даних', rows: [
-    ['З цифрового тахографа', '300 грн'],
-    ['Зі смарт-тахографа', '300 грн'],
-    ['З картки водія G1, G2', ''],   // без ціни: уточнюйте телефоном
+    ['З цифрового та смарт-тахографа', '300 грн'],
+    ['З картки водія G1, G2', '100 грн'],
   ]},
   // Без цін: вартість залежить від авто й несправності, тож узгоджуємо телефоном.
   { id: 'repair', title: 'Встановлення та ремонт',
@@ -135,13 +134,56 @@ copyBtn?.addEventListener('click', async () => {
   copyTimer = setTimeout(() => { label.textContent = 'Скопіювати адресу'; }, 3000);
 });
 
+/* ========== Помилки тахографів: пошук і фільтри ========== */
+// Список уже є в HTML (згенерований tools/build_errors.py); тут лише ховаємо зайве.
+(() => {
+  const list = $('#e-list');
+  const q = $('#e-q');
+  if (!list || !q) return;
+  const m = $('#e-m'), c = $('#e-c'), count = $('#e-count'), empty = $('#e-empty');
+  const cards = [...list.children];
+  const norm = s => s.toLowerCase().replace(/[’'`ʼ]/g, '').replace(/\s+/g, ' ').trim();
+  const params = new URLSearchParams(location.search);
+  q.value = params.get('q') || '';
+  m.value = params.get('m') || '';
+  c.value = params.get('c') || '';
+  const plural = n => n % 10 === 1 && n % 100 !== 11 ? 'помилка' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'помилки' : 'помилок';
+
+  function apply() {
+    const words = norm(q.value).split(' ').filter(Boolean);
+    let shown = 0;
+    cards.forEach(li => {
+      const hay = norm(li.dataset.search);
+      const ok = (!m.value || li.dataset.man === m.value) && (!c.value || li.dataset.cat === c.value) &&
+                 words.every(w => hay.includes(w));
+      li.hidden = !ok;
+      if (ok) shown++;
+    });
+    const filtered = words.length || m.value || c.value;
+    count.textContent = filtered ? `Знайдено: ${shown} ${plural(shown)}` : `Помилок у довіднику: ${cards.length}`;
+    empty.hidden = shown > 0;
+    // фільтр у адресі, щоб посиланням можна було поділитися
+    const p = new URLSearchParams();
+    if (q.value.trim()) p.set('q', q.value.trim());
+    if (m.value) p.set('m', m.value);
+    if (c.value) p.set('c', c.value);
+    history.replaceState(null, '', p.toString() ? '?' + p : location.pathname);
+  }
+  q.addEventListener('input', apply);
+  m.addEventListener('change', apply);
+  c.addEventListener('change', apply);
+  q.form.addEventListener('submit', e => { e.preventDefault(); apply(); });
+  q.form.addEventListener('reset', () => setTimeout(apply));
+  apply();
+})();
+
 /* ========== Поява блоків з кроком (лише без reduced-motion) ========== */
 
 if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.tile, .extras li, .price-group, .doc-rows li, .card, .qr-scene').forEach(el => {
+  document.querySelectorAll('.tile, .extras li, .price-group, .doc-rows li, .card, .qr-scene, .e-related .e-card').forEach(el => {
     el.classList.add('reveal');
     el.style.setProperty('--d', [...el.parentElement.children].indexOf(el) * 60 + 'ms');
     io.observe(el);

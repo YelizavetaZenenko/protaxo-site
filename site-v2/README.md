@@ -25,3 +25,9 @@
 Логотип у шапці: `images/logo-mark.svg` (прозорий фон, для темного тла); `images/favicon.svg` лишається для вкладки браузера.
 
 Подивитися: відкрити `index.html` у браузері.
+
+## Помилки тахографів
+
+- Дані: `data/errors.json`. Редагувати зручно через адмінпанель `/admin/` (вхід ключем GitHub, інструкція там же).
+- Сторінки `errors.html`, `errors/<адреса>.html` і `sitemap.xml` генерує `tools/build_errors.py` під час публікації (GitHub Actions). У репозиторії їх немає — це нормально.
+- Подивитися локально: `python tools/build_errors.py`, потім відкрити `site-v2/errors.html` через локальний сервер.

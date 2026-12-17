@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Адмінпанель: помилки тахографів — ProTaxo</title>
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&amp;text=PROTAX&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=202612172150">
+<link rel="stylesheet" href="admin.css?v=202612172150">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="../index.html" aria-label="ProTaxo — на сайт">
+      <img class="logo-mark" src="../images/logo-mark.svg" alt="" width="40" height="40">
+      <span class="wordmark">PRO<b>TAXO</b></span>
+    </a>
+    <span class="a-badge">Адмінпанель</span>
+    <div class="a-user" id="a-user" hidden>
+      <span id="a-login"></span>
+      <button class="btn btn-ghost a-small" type="button" id="a-logout">Вийти</button>
+    </div>
+  </div>
+</header>
+
+<main class="section paper a-main">
+  <div class="wrap">
+
+    <!-- Вхід -->
+    <section id="a-auth" class="a-card">
+      <h1>Помилки тахографів</h1>
+      <p>Тут можна додавати, редагувати й видаляти помилки. Зміни зберігаються в репозиторій на GitHub, а сайт оновлюється сам за 1–2 хвилини.</p>
+      <form id="a-login-form" class="a-form">
+        <label class="e-field"><span>Ключ доступу GitHub</span>
+          <input type="password" id="a-token" autocomplete="off" spellcheck="false" required placeholder="github_pat_…">
+        </label>
+        <label class="a-check"><input type="checkbox" id="a-remember"> Запам'ятати на цьому пристрої</label>
+        <button class="btn btn-signal" type="submit">Увійти</button>
+        <p class="a-msg" id="a-auth-msg" role="alert"></p>
+      </form>
+      <details class="a-help">
+        <summary>Як отримати ключ (один раз)</summary>
+        <ol>
+          <li>Відкрийте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">github.com → Settings → Fine-grained tokens → Generate new token</a>.</li>
+          <li><b>Token name:</b> ProTaxo admin. <b>Expiration:</b> наприклад, 1 рік.</li>
+          <li><b>Repository access:</b> Only select repositories → <b>protaxo-site</b>.</li>
+          <li><b>Permissions → Repository permissions → Contents:</b> Read and write. Більше нічого не вмикайте.</li>
+          <li>Натисніть <b>Generate token</b>, скопіюйте ключ і вставте сюди.</li>
+        </ol>
+        <p>Ключ дає доступ лише до файлів цього репозиторію. Нікому його не пересилайте. Якщо ключ потрапив до сторонніх, видаліть його там само в налаштуваннях GitHub.</p>
+      </details>
+    </section>
+
+    <!-- Список -->
+    <section id="a-app" hidden>
+      <div class="a-head">
+        <h1>Помилки тахографів</h1>
+        <div class="a-head-actions">
+          <a class="btn btn-ghost-dark" href="../errors.html" target="_blank" rel="noreferrer">Відкрити розділ на сайті</a>
+          <button class="btn btn-signal" type="button" id="a-new">+ Додати помилку</button>
+        </div>
+      </div>
+      <p class="a-msg a-status" id="a-status" role="status"></p>
+      <label class="e-field a-search"><span>Пошук у списку</span>
+        <input type="search" id="a-filter" placeholder="Код, назва, виробник…" autocomplete="off">
+      </label>
+      <div class="a-table-wrap">
+        <table class="a-table">
+          <thead><tr><th>Код</th><th>Назва</th><th>Виробник</th><th>Категорія</th><th>Оновлено</th><th><span class="sr">Дії</span></th></tr></thead>
+          <tbody id="a-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Редактор -->
+<dialog class="a-dialog" id="a-dialog" aria-labelledby="a-dialog-title">
+  <form id="a-form" class="a-form a-editor" method="dialog">
+    <div class="a-dialog-head">
+      <h2 id="a-dialog-title">Нова помилка</h2>
+      <button class="a-x" type="button" id="a-cancel-x" aria-label="Закрити">×</button>
+    </div>
+    <div class="a-grid">
+      <label class="e-field a-wide"><span>Назва *</span>
+        <input id="f-title" required maxlength="140" placeholder="Наприклад: Помилка даних руху">
+      </label>
+      <label class="e-field"><span>Код помилки</span>
+        <input id="f-code" maxlength="40" placeholder="Якщо є, наприклад 0x09">
+      </label>
+      <label class="e-field"><span>Моделі тахографів</span>
+        <input id="f-models" maxlength="120" placeholder="Наприклад: DTCO 4.0, 4.1">
+      </label>
+      <label class="e-field"><span>Виробник *</span>
+        <select id="f-man" required></select>
+      </label>
+      <label class="e-field"><span>Категорія *</span>
+        <select id="f-cat" required></select>
+      </label>
+      <label class="e-field a-wide"><span>Що це означає *</span>
+        <textarea id="f-desc" rows="4" required placeholder="Кілька речень простими словами. Порожній рядок — новий абзац."></textarea>
+      </label>
+      <label class="e-field"><span>Можливі причини (кожна з нового рядка)</span>
+        <textarea id="f-causes" rows="6"></textarea>
+      </label>
+      <label class="e-field"><span>Що робити (кожен пункт з нового рядка)</span>
+        <textarea id="f-solution" rows="6"></textarea>
+      </label>
+      <label class="a-check a-wide"><input type="checkbox" id="f-visit"> Потрібна діагностика в сервісі (на сторінці з'явиться заклик записатися)</label>
+      <label class="e-field a-wide"><span>Адреса сторінки</span>
+        <span class="a-slug"><span class="a-slug-base">…/errors/</span><input id="f-slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="80"><span class="a-slug-base">.html</span></span>
+        <small id="f-slug-note">Створюється з назви автоматично. Після публікації краще не змінювати, бо старе посилання перестане працювати.</small>
+      </label>
+    </div>
+    <p class="a-msg" id="a-form-msg" role="alert"></p>
+    <div class="a-dialog-foot">
+      <button class="btn btn-ghost-dark" type="button" id="a-cancel">Скасувати</button>
+      <button class="btn btn-signal" type="submit" id="a-save">Зберегти й опублікувати</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="admin.js?v=202612172150" defer></script>
+</body>
+</html>
