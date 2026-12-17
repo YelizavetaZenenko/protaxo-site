@@ -293,7 +293,6 @@ h1 .l3 { color: var(--signal); }
 .qr-svg .dot-k { fill: var(--ink); }
 .qr-svg .dash { fill: var(--ink); stroke: var(--ink); stroke-width: 4; }
 .qr-svg .vent { stroke: #2c4652; stroke-width: 6; stroke-linecap: round; }
-.qr-svg .stk { transform: rotate(-3deg); transform-box: fill-box; transform-origin: center; }
 .qr-svg .stk-shadow { fill: rgb(0 0 0 / .35); }
 .qr-svg .stk-edge { fill: none; stroke: #111; stroke-width: 2; }
 /* наклейка за зразком: чорний друк на білому, як термоетикетка */
