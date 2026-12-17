@@ -3,11 +3,9 @@
 Створює:
   site-v2/errors.html            — список з пошуком і фільтрами
   site-v2/errors/<slug>.html     — окрема сторінка кожної помилки (для Google)
-  site-v2/sitemap.xml            — карта сайту з усіма сторінками
 
 Шапку й футер бере з site-v2/docs.html, тож дизайн і меню збігаються з рештою сайту.
-Запуск локально:  python tools/build_errors.py
-У GitHub Actions запускається автоматично перед публікацією.
+Запускається з tools/build_site.py (локально й у GitHub Actions).
 Лише стандартна бібліотека Python.
 """
 import html
@@ -20,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / 'site-v2'
 BASE = 'https://yelizavetazenenko.github.io/protaxo-site/'
-STATIC_PAGES = ['', 'prices.html', 'qr.html', 'errors.html', 'docs.html', 'contacts.html']
+STATIC_PAGES = ['', 'prices.html', 'qr.html', 'errors.html', 'shop.html', 'docs.html', 'contacts.html']
 SLUG_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 
 esc = lambda s: html.escape(str(s or ''), quote=True)
@@ -52,7 +50,8 @@ def shell():
     return head, tail
 
 
-def page(head, tail, *, title, desc, url, body, prefix='', jsonld=None):
+def page(head, tail, *, title, desc, url, body, prefix='', jsonld=None, current='errors.html',
+         og_image=None, bar_extra='', after_main='', scripts=''):
     h = head
     h = re.sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', h, count=1)
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', h, count=1)
@@ -60,10 +59,17 @@ def page(head, tail, *, title, desc, url, body, prefix='', jsonld=None):
     h = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', h, count=1)
     h = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(title)}">', h, count=1)
     h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(desc)}">', h, count=1)
-    h = h.replace('<a href="errors.html">Помилки</a>', '<a href="errors.html" aria-current="page">Помилки</a>', 1)
+    h = h.replace(f'<a href="{current}">', f'<a href="{current}" aria-current="page">', 1)
+    if og_image:
+        h = re.sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{og_image}">', h, count=1)
+    if bar_extra:
+        h = h.replace('    <a class="btn btn-signal bar-call"', bar_extra + '\n    <a class="btn btn-signal bar-call"', 1)
     if jsonld:
         h = h.replace('</head>', '<script type="application/ld+json">\n' + json.dumps(jsonld, ensure_ascii=False, indent=1) + '\n</script>\n</head>', 1)
-    out = h + '<main id="main">\n\n' + body.strip() + '\n\n</main>' + tail
+    t = tail
+    if scripts:
+        t = t.replace('<script src="js/main.js', scripts + '\n<script src="js/main.js', 1)
+    out = h + '<main id="main">\n\n' + body.strip() + '\n\n</main>\n' + after_main + t
     if prefix:  # сторінки в підпапці: відносні шляхи на рівень вище
         out = re.sub(r'(\s(?:href|src)=")(?!https?:|//|#|mailto:|tel:|viber:|data:|/)([^"]+)"', rf'\1{prefix}\2"', out)
     return out
@@ -195,18 +201,16 @@ def error_page(e, data, head, tail):
                 desc=desc, url=url, body=body, prefix='../', jsonld=jsonld)
 
 
-def sitemap(data):
+def sitemap(data, extra=()):
     urls = [(BASE + p, None) for p in STATIC_PAGES]
     urls += [(BASE + f'errors/{e["slug"]}.html', e.get('updated')) for e in data['errors']]
+    urls += list(extra)
     rows = ''.join(f'  <url><loc>{u}</loc>' + (f'<lastmod>{m}</lastmod>' if m else '') + '</url>\n' for u, m in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + '</urlset>\n'
 
 
-def main():
-    try:
-        sys.stdout.reconfigure(encoding='utf-8')
-    except Exception:
-        pass
+def build():
+    """Генерує сторінки помилок; повертає дані для sitemap."""
     data = load()
     head, tail = shell()
     (ROOT / 'errors.html').write_text(list_page(data, head, tail), encoding='utf-8', newline='\n')
@@ -215,9 +219,10 @@ def main():
     out.mkdir()
     for e in data['errors']:
         (out / f'{e["slug"]}.html').write_text(error_page(e, data, head, tail), encoding='utf-8', newline='\n')
-    (ROOT / 'sitemap.xml').write_text(sitemap(data), encoding='utf-8', newline='\n')
-    print(f'Згенеровано: errors.html, {len(data["errors"])} сторінок помилок, sitemap.xml')
+    print(f'Згенеровано: errors.html, {len(data["errors"])} сторінок помилок')
+    return data
 
 
 if __name__ == '__main__':
-    main()
+    import build_site  # повна збірка: помилки + магазин + sitemap
+    build_site.main()

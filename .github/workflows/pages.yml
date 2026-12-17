@@ -22,9 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v6
-      # Сторінки «Помилки тахографів» і sitemap.xml генеруються з site-v2/data/errors.json
-      - name: Генерація сторінок помилок
-        run: python3 tools/build_errors.py
+      # «Помилки тахографів», «Магазин» і sitemap.xml генеруються з site-v2/data/*.json
+      - name: Генерація сторінок помилок і магазину
+        run: python3 tools/build_site.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site-v2

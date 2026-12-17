@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Адмінпанель: магазин — ProTaxo</title>
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&amp;text=PROTAX&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=202612172300">
+<link rel="stylesheet" href="admin.css?v=202612172300">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="../index.html" aria-label="ProTaxo — на сайт">
+      <img class="logo-mark" src="../images/logo-mark.svg" alt="" width="40" height="40">
+      <span class="wordmark">PRO<b>TAXO</b></span>
+    </a>
+    <span class="a-badge">Адмінпанель</span>
+    <nav class="a-tabs" aria-label="Розділи адмінпанелі"><a href="index.html">Помилки</a><a href="shop.html" aria-current="page">Магазин</a></nav>
+    <div class="a-user" id="a-user" hidden>
+      <span id="a-login"></span>
+      <button class="btn btn-ghost a-small" type="button" id="a-logout">Вийти</button>
+    </div>
+  </div>
+</header>
+
+<main class="section paper a-main">
+  <div class="wrap">
+
+    <section id="a-auth" class="a-card">
+      <h1>Магазин</h1>
+      <p>Тут можна додавати, редагувати й видаляти товари разом із фото. Зміни зберігаються в репозиторій на GitHub, а сайт оновлюється сам за 1–2 хвилини.</p>
+      <form id="a-login-form" class="a-form">
+        <label class="e-field"><span>Ключ доступу GitHub</span>
+          <input type="password" id="a-token" autocomplete="off" spellcheck="false" required placeholder="github_pat_…">
+        </label>
+        <label class="a-check"><input type="checkbox" id="a-remember"> Запам'ятати на цьому пристрої</label>
+        <button class="btn btn-signal" type="submit">Увійти</button>
+        <p class="a-msg" id="a-auth-msg" role="alert"></p>
+      </form>
+      <p class="a-help">Ключ той самий, що й для розділу «Помилки». Як його отримати, описано на <a href="index.html">сторінці входу «Помилки»</a>.</p>
+    </section>
+
+    <section id="a-app" hidden>
+      <div class="a-head">
+        <h1>Магазин</h1>
+        <div class="a-head-actions">
+          <a class="btn btn-ghost-dark" href="../shop.html" target="_blank" rel="noreferrer">Відкрити магазин на сайті</a>
+          <button class="btn btn-signal" type="button" id="a-new">+ Додати товар</button>
+        </div>
+      </div>
+      <p class="a-msg a-status" id="a-status" role="status"></p>
+      <label class="e-field a-search"><span>Пошук у списку</span>
+        <input type="search" id="a-filter" placeholder="Назва, артикул, категорія…" autocomplete="off">
+      </label>
+      <div class="a-table-wrap">
+        <table class="a-table">
+          <thead><tr><th>Фото</th><th>Назва</th><th>Категорія</th><th>Ціна</th><th>Наявність</th><th><span class="sr">Дії</span></th></tr></thead>
+          <tbody id="a-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<dialog class="a-dialog" id="a-dialog" aria-labelledby="a-dialog-title">
+  <form id="a-form" class="a-form a-editor" method="dialog">
+    <div class="a-dialog-head">
+      <h2 id="a-dialog-title">Новий товар</h2>
+      <button class="a-x" type="button" id="a-cancel-x" aria-label="Закрити">×</button>
+    </div>
+    <div class="a-grid">
+      <label class="e-field a-wide"><span>Назва товару *</span>
+        <input id="f-name" required maxlength="140" placeholder="Наприклад: Папір для друку тахографа, 3 рулони">
+      </label>
+      <label class="e-field"><span>Категорія *</span>
+        <select id="f-cat" required></select>
+      </label>
+      <label class="e-field"><span>Наявність</span>
+        <select id="f-avail">
+          <option value="in_stock">В наявності</option>
+          <option value="order">Під замовлення</option>
+          <option value="out">Немає в наявності</option>
+        </select>
+      </label>
+      <label class="e-field"><span>Ціна, грн (порожньо — «Ціну уточнюйте»)</span>
+        <input id="f-price" type="number" min="0" step="1" inputmode="numeric" placeholder="Наприклад: 450">
+      </label>
+      <label class="e-field"><span>Артикул</span>
+        <input id="f-sku" maxlength="60">
+      </label>
+      <label class="e-field"><span>Бренд / виробник</span>
+        <input id="f-brand" maxlength="60" placeholder="Наприклад: VDO">
+      </label>
+      <div class="e-field a-wide"><span>Фото (перше — головне; великі фото зменшуються автоматично)</span>
+        <div class="a-imgs" id="f-imgs"></div>
+      </div>
+      <label class="e-field a-wide"><span>Опис *</span>
+        <textarea id="f-desc" rows="4" required placeholder="Кілька речень про товар. Порожній рядок — новий абзац."></textarea>
+      </label>
+      <label class="e-field a-wide"><span>Характеристики (кожна з нового рядка, у форматі «Назва: значення»)</span>
+        <textarea id="f-specs" rows="5" placeholder="Сумісність: DTCO 4.0, 4.1&#10;Гарантія: 12 місяців"></textarea>
+      </label>
+      <label class="e-field a-wide"><span>Адреса сторінки</span>
+        <span class="a-slug"><span class="a-slug-base">…/shop/</span><input id="f-slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="80"><span class="a-slug-base">.html</span></span>
+        <small id="f-slug-note"></small>
+      </label>
+    </div>
+    <p class="a-msg" id="a-form-msg" role="alert"></p>
+    <div class="a-dialog-foot">
+      <button class="btn btn-ghost-dark" type="button" id="a-cancel">Скасувати</button>
+      <button class="btn btn-signal" type="submit" id="a-save">Зберегти й опублікувати</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="shop.js?v=202612172300" defer></script>
+</body>
+</html>

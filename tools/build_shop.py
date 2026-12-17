@@ -1,0 +1,261 @@
+"""Генерує розділ «Магазин» для site-v2 з файлу data/shop.json.
+
+Створює:
+  site-v2/shop.html           — каталог з пошуком і фільтром за категорією, кошик
+  site-v2/shop/<slug>.html    — окрема сторінка кожного товару (для Google)
+
+Запускається з tools/build_site.py разом із розділом помилок.
+"""
+import json
+import re
+import shutil
+import sys
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_errors import ROOT, BASE, SLUG_RE, esc, shell, page  # noqa: E402
+
+PHONE_TEL = 'tel:+380962322363'
+CUR = ' aria-current="true"'
+AVAIL = {
+    'in_stock': ('В наявності', 'av-in', 'https://schema.org/InStock'),
+    'order': ('Під замовлення', 'av-order', 'https://schema.org/PreOrder'),
+    'out': ('Немає в наявності', 'av-out', 'https://schema.org/OutOfStock'),
+}
+
+
+def load():
+    data = json.loads((ROOT / 'data' / 'shop.json').read_text(encoding='utf-8'))
+    data.setdefault('categories', [])
+    data.setdefault('products', [])
+    seen = set()
+    for p in data['products']:
+        slug = p.get('slug', '')
+        if not SLUG_RE.match(slug):
+            sys.exit(f'Помилка в shop.json: неправильний slug «{slug}» (лише латиниця, цифри й дефіс)')
+        if slug in seen:
+            sys.exit(f'Помилка в shop.json: slug «{slug}» повторюється')
+        seen.add(slug)
+        if not p.get('name'):
+            sys.exit(f'Помилка в shop.json: у «{slug}» немає назви')
+        if p.get('availability') not in AVAIL:
+            p['availability'] = 'in_stock'
+        price = p.get('price')
+        p['price'] = int(price) if isinstance(price, (int, float)) and price > 0 else None
+        imgs = []
+        for i in p.get('images') or []:
+            if (ROOT / i).is_file():
+                imgs.append(i)
+            else:
+                print(f'Увага: у товару «{slug}» немає файлу {i}, фото пропущено')
+        p['images'] = imgs
+    return data
+
+
+def money(v):
+    return f'{v:,}'.replace(',', ' ') + ' грн'
+
+
+def price_html(p, cls='p-price'):
+    return f'<p class="{cls}">{money(p["price"])}</p>' if p['price'] else f'<p class="{cls} p-ask">Ціну уточнюйте</p>'
+
+
+PLACEHOLDER = ('<svg class="p-ph" viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="38" width="76" height="56" rx="2"/>'
+               '<path d="M22 52h76M48 38v14M72 38v14"/><circle cx="60" cy="74" r="9"/></svg>')
+
+
+def img_html(p, prefix='', cls='', eager=False):
+    if not p['images']:
+        return PLACEHOLDER
+    load = '' if eager else ' loading="lazy" decoding="async"'
+    return f'<img{cls} src="{prefix}{esc(p["images"][0])}" alt="{esc(p["name"])}" width="600" height="600"{load}>'
+
+
+def add_button(p, label='У кошик'):
+    if p['availability'] == 'out':
+        return f'<a class="btn btn-ghost-dark p-add" href="{PHONE_TEL}">Уточнити</a>'
+    item = json.dumps({'slug': p['slug'], 'name': p['name'], 'price': p['price']}, ensure_ascii=False)
+    return f'<button class="btn btn-signal p-add" type="button" data-add="{esc(item)}"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>{label}</button>'
+
+
+def card(p):
+    a_label, a_cls, _ = AVAIL[p['availability']]
+    search = ' '.join([p['name'], p.get('sku', ''), p.get('category', ''), p.get('description', '')]).lower()
+    url = f'shop/{p["slug"]}.html'
+    return (f'<li class="p-card" data-cat="{esc(p.get("category"))}" data-search="{esc(search)}">'
+            f'<a class="p-img" href="{url}" tabindex="-1" aria-hidden="true">{img_html(p)}</a>'
+            f'<div class="p-body"><span class="p-avail {a_cls}">{a_label}</span>'
+            f'<h2 class="p-name"><a href="{url}">{esc(p["name"])}</a></h2>'
+            f'{price_html(p)}{add_button(p)}</div></li>')
+
+
+CART_BTN = ('<button class="cart-btn" type="button" id="cart-open" aria-haspopup="dialog" aria-label="Кошик">'
+            '<svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span class="cart-n" id="cart-n" hidden>0</span></button>')
+
+CART = '''<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart-head">
+    <h2 id="cart-title">Кошик</h2>
+    <button class="cart-x" type="button" data-close aria-label="Закрити"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <p class="cart-empty" id="cart-empty">Кошик порожній. Додайте товари з каталогу.</p>
+  <ul class="cart-list" id="cart-list"></ul>
+  <div class="cart-foot" id="cart-foot">
+    <p class="cart-total"><span>Разом</span><b id="cart-total"></b></p>
+    <p class="cart-note">Наявність і остаточну ціну підтвердимо, коли зв'яжемося з вами.</p>
+    <form class="cart-form" id="cart-form">
+      <label class="e-field"><span>Ваше ім'я</span><input name="name" autocomplete="name" maxlength="80"></label>
+      <label class="e-field"><span>Телефон для зв'язку</span><input name="phone" type="tel" autocomplete="tel" maxlength="20"></label>
+      <label class="e-field cart-wide"><span>Коментар: доставка, авто, побажання</span><textarea name="note" rows="2" maxlength="500"></textarea></label>
+      <div class="cart-send cart-wide">
+        <button class="btn btn-signal" type="submit">Надіслати замовлення у WhatsApp</button>
+        <button class="btn btn-ghost-dark" type="button" id="cart-copy"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Скопіювати для Viber чи Telegram</button>
+        <a class="btn btn-ghost-dark" href="tel:+380962322363"><svg class="ico" aria-hidden="true"><use href="#i-call"/></svg>Замовити телефоном</a>
+      </div>
+      <p class="cart-msg cart-wide" id="cart-msg" role="status"></p>
+    </form>
+  </div>
+</dialog>
+'''
+
+CTA = '''<section class="cta-band">
+  <div class="wrap">
+    <p><b>Не знайшли потрібний товар?</b><span>Зателефонуйте — підберемо або замовимо</span></p>
+    <div class="actions">
+      <a class="btn btn-signal" href="tel:+380962322363"><svg class="ico" aria-hidden="true"><use href="#i-call"/></svg>Зателефонувати</a>
+      <a class="btn btn-ghost" href="contacts.html"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Як доїхати</a>
+    </div>
+  </div>
+</section>'''
+
+
+def shop_common(tail):
+    m = re.search(r'main\.js\?v=(\d+)', tail)
+    v = m.group(1) if m else '1'
+    return dict(current='shop.html', bar_extra='    ' + CART_BTN, after_main=CART,
+                scripts=f'<script src="js/shop.js?v={v}" defer></script>')
+
+
+def list_page(data, head, tail):
+    prods = data['products']
+    cats = [c for c in data['categories'] if any(p.get('category') == c for p in prods)]
+    opts = '<option value="">Усі категорії</option>' + ''.join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in cats)
+    if prods:
+        tools = f'''<form class="e-tools p-tools" role="search" action="shop.html" method="get">
+      <label class="e-field e-q"><span>Пошук товару</span>
+        <input type="search" name="q" id="p-q" placeholder="Назва або артикул" autocomplete="off">
+      </label>
+      <label class="e-field"><span>Категорія</span>
+        <select name="c" id="p-c">{opts}</select>
+      </label>
+      <button class="btn btn-ghost-dark e-reset" type="reset">Скинути</button>
+    </form>
+    <p class="e-count" id="p-count" aria-live="polite">Товарів у каталозі: {len(prods)}</p>
+    <ul class="p-list" id="p-list">
+      {''.join(card(p) for p in prods)}
+    </ul>
+    <p class="e-empty" id="p-none" hidden>Нічого не знайдено. Зателефонуйте — підкажемо: <a href="tel:+380962322363">+38 096 232 23 63</a>.</p>'''
+    else:
+        tools = '<p class="e-empty">Каталог наповнюється. Про наявність товарів питайте телефоном: <a href="tel:+380962322363">+38 096 232 23 63</a>.</p>'
+    body = f'''<section id="shop" class="section paper">
+  <div class="wrap">
+    <div class="sec-head">
+      <h1>Магазин</h1>
+      <p>Обладнання, запчастини й витратні матеріали для тахографів. Додайте товари в кошик і надішліть замовлення — ми зв'яжемося, підтвердимо наявність, ціну й спосіб отримання.</p>
+    </div>
+    {tools}
+  </div>
+</section>
+
+{CTA}'''
+    return page(head, tail, title='Магазин: товари для тахографів — ProTaxo',
+                desc='Тахографи, датчики руху, кабелі, папір і аксесуари. Замовлення телефоном або в месенджері. ProTaxo, Луцький район.',
+                url=BASE + 'shop.html', body=body, **shop_common(tail))
+
+
+def specs_html(lines):
+    rows, items = [], []
+    for ln in lines:
+        k, sep, v = ln.partition(':')
+        if sep and k.strip() and v.strip():
+            rows.append(f'<div><dt>{esc(k.strip())}</dt><dd>{esc(v.strip())}</dd></div>')
+        elif ln.strip():
+            items.append(f'<li>{esc(ln.strip())}</li>')
+    out = ''
+    if rows:
+        out += '<dl class="p-specs">' + ''.join(rows) + '</dl>'
+    if items:
+        out += '<ul class="e-points">' + ''.join(items) + '</ul>'
+    return out
+
+
+def product_page(p, data, head, tail):
+    a_label, a_cls, a_schema = AVAIL[p['availability']]
+    url = BASE + f'shop/{p["slug"]}.html'
+    paras = ''.join(f'<p>{esc(x)}</p>' for x in re.split(r'\n\s*\n', p.get('description', '')) if x.strip())
+    if p['images']:
+        main = f'<img class="p-main" id="p-main" src="{esc(p["images"][0])}" alt="{esc(p["name"])}" width="600" height="600">'
+        thumbs = ''
+        if len(p['images']) > 1:
+            thumbs = '<div class="p-thumbs">' + ''.join(
+                f'<button type="button" class="p-thumb" data-src="../{esc(i)}" aria-label="Фото {n + 1}"{CUR if n == 0 else ""}>'
+                f'<img src="{esc(i)}" alt="" width="80" height="80" loading="lazy"></button>'
+                for n, i in enumerate(p['images'])) + '</div>'
+        gallery = f'<div class="p-gallery"><div class="p-stage">{main}</div>{thumbs}</div>'
+    else:
+        gallery = f'<div class="p-gallery"><div class="p-stage">{PLACEHOLDER}</div></div>'
+    sku = f'<p class="p-sku">Артикул: <span class="mono">{esc(p["sku"])}</span></p>' if p.get('sku') else ''
+    specs = specs_html(p.get('specs') or [])
+    related = [r for r in data['products'] if r['slug'] != p['slug'] and r.get('category') == p.get('category')][:4]
+    rel = ('<aside class="e-related"><h2>Інші товари категорії</h2><ul class="p-list">' + ''.join(card(r) for r in related) + '</ul></aside>') if related else ''
+    body = f'''<section class="section paper p-page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="shop.html">Магазин</a><span aria-hidden="true">/</span><span>{esc(p.get("category", ""))}</span></nav>
+    <div class="p-top">
+      {gallery}
+      <div class="p-info">
+        <span class="p-avail {a_cls}">{a_label}</span>
+        <h1>{esc(p["name"])}</h1>
+        {sku}
+        {price_html(p, 'p-price p-price-lg')}
+        <div class="p-actions">
+          {add_button(p, 'Додати в кошик')}
+          <a class="btn btn-ghost-dark" href="tel:+380962322363"><svg class="ico" aria-hidden="true"><use href="#i-call"/></svg>Запитати</a>
+        </div>
+        {('<h2>Характеристики</h2>' + specs) if specs else ''}
+      </div>
+    </div>
+    {('<article class="e-article p-desc"><h2>Опис</h2>' + paras + '</article>') if paras else ''}
+    {rel}
+  </div>
+</section>
+
+{CTA}'''
+    desc = (p.get('description') or p['name']).replace('\n', ' ')[:155]
+    images = [BASE + i for i in p['images']]
+    product = {'@type': 'Product', 'name': p['name'], 'description': desc, 'url': url,
+               'brand': {'@type': 'Brand', 'name': p['brand']} if p.get('brand') else None,
+               'sku': p.get('sku') or None, 'image': images or None, 'category': p.get('category') or None}
+    if p['price']:
+        product['offers'] = {'@type': 'Offer', 'price': str(p['price']), 'priceCurrency': 'UAH', 'availability': a_schema,
+                             'url': url, 'seller': {'@type': 'Organization', 'name': 'ProTaxo'}}
+    product = {k: v for k, v in product.items() if v}
+    jsonld = {'@context': 'https://schema.org', '@graph': [product, {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Магазин', 'item': BASE + 'shop.html'},
+        {'@type': 'ListItem', 'position': 2, 'name': p['name'], 'item': url}]}]}
+    title = f'{p["name"]}' + (f' — {money(p["price"])}' if p['price'] else '') + ' | ProTaxo'
+    return page(head, tail, title=title, desc=desc, url=url, body=body, prefix='../', jsonld=jsonld,
+                og_image=images[0] if images else None, **shop_common(tail))
+
+
+def build():
+    data = load()
+    head, tail = shell()
+    (ROOT / 'shop.html').write_text(list_page(data, head, tail), encoding='utf-8', newline='\n')
+    out = ROOT / 'shop'
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir()
+    for p in data['products']:
+        (out / f'{p["slug"]}.html').write_text(product_page(p, data, head, tail), encoding='utf-8', newline='\n')
+    print(f'Згенеровано: shop.html, {len(data["products"])} сторінок товарів')
+    return [(BASE + f'shop/{p["slug"]}.html', p.get('updated') or str(date.today())) for p in data['products']]
