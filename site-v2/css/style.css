@@ -365,15 +365,15 @@ h1 .l3 { color: var(--signal); }
 .big-phone { display: block; width: fit-content; font: 900 clamp(3rem, 10vw, 9.5rem)/.9 var(--f-display); color: var(--signal); letter-spacing: -.005em; transition: color .18s; }
 .big-phone:hover { color: var(--white); }
 .bp-label { display: block; font: 500 .85rem var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--on-dark-muted); margin-bottom: 10px; }
-.contact-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; margin-top: clamp(32px, 4vw, 56px); padding-top: 28px; border-top: 1px solid var(--line-dark); }
-.facts-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.contact-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: end; margin-top: clamp(32px, 4vw, 56px); padding-top: 28px; border-top: 1px solid var(--line-dark); }
+.facts-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .facts-list dt { font: 500 .8rem var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--signal); margin-bottom: 6px; }
 .facts-list dd { font-weight: 600; font-size: 1.05rem; }
 .facts-list dd span { color: var(--on-dark-muted); font-weight: 400; font-size: .95rem; }
 .facts-list dd a { border-bottom: 1px solid var(--signal); }
-.facts-list .dt-gap { margin-top: 18px; }
 /* месенджери: усі на одному номері */
-.messengers { display: flex; flex-wrap: wrap; gap: 8px; }
+.messengers { display: grid; gap: 8px; max-width: 240px; }
+.facts-list .messengers .msg-num { font: 500 .8rem var(--f-mono); letter-spacing: .04em; white-space: nowrap; }
 .facts-list .messengers a.msg {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
   border: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark);
