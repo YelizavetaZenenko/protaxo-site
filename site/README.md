@@ -24,10 +24,9 @@ python -m http.server 8000
 ## Форма запису
 Поки прибрана з сайту. Збережена чернетка (HTML, CSS, JS): `info/booking-form-draft.md`.
 
-## Перед публікацією
-1. Замінити `https://example.com/` у `robots.txt` і `sitemap.xml` на справжній домен.
-2. У `index.html` зробити `og:image` абсолютною адресою (`https://домен/images/og-image.png`) і додати `og:url`, `<link rel="canonical">` та `"url"` у JSON-LD.
-3. Звірити ціни й графік роботи.
+## Адреса сайту
+Зараз: https://yelizavetazenenko.github.io/protaxo-site/ (GitHub Pages).
+Коли буде власний домен, замінити цю адресу в `index.html` (canonical, og:url, og:image, JSON-LD), `robots.txt` і `sitemap.xml`.
 
 ## Хостинг
-GitHub Pages або Cloudflare Pages: опублікувати вміст цієї папки як корінь сайту.
+GitHub Pages: після кожного push у `main` зі змінами в `site/` workflow `.github/workflows/pages.yml` публікує папку `site/`.
