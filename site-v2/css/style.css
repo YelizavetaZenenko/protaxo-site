@@ -371,6 +371,21 @@ h1 .l3 { color: var(--signal); }
 .facts-list dd { font-weight: 600; font-size: 1.05rem; }
 .facts-list dd span { color: var(--on-dark-muted); font-weight: 400; font-size: .95rem; }
 .facts-list dd a { border-bottom: 1px solid var(--signal); }
+.facts-list .dt-gap { margin-top: 18px; }
+/* месенджери: усі на одному номері */
+.messengers { display: flex; flex-wrap: wrap; gap: 8px; }
+.facts-list .messengers a.msg {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark);
+  font: 600 .95rem var(--f-body, "Golos Text", sans-serif); color: var(--white);
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.messengers .ico { width: 20px; height: 20px; flex: none; }
+.msg-tg .ico { color: #5ec2f2; }
+.msg-vb .ico { color: #b39cf2; }
+.msg-wa .ico { color: #4fd97a; }
+.facts-list .messengers a.msg:hover { background: var(--white); color: var(--ink); border-color: var(--white); }
+.messengers a.msg:hover .ico { color: currentColor; }
 .copy-address { display: none; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; font: 500 .85rem var(--f-mono); color: var(--signal); }
 .js .copy-address { display: inline-flex; }
 .copy-address:hover { color: var(--white); }
