@@ -1,0 +1,9 @@
+# налаштування IDE
+.idea/
+*.iml
+protaxo-site/
+
+# системні файли
+Thumbs.db
+desktop.ini
+.DS_Store
