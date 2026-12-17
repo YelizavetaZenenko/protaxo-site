@@ -257,6 +257,10 @@ h1 .l3 { color: var(--signal); }
 .price-rows div { display: flex; align-items: baseline; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line-dark); }
 .price-rows dt { flex: 1; color: var(--on-dark); }
 .price-rows dd { font: 700 1.02rem var(--f-mono); color: var(--signal); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* група без цін: перелік робіт і заклик зателефонувати */
+.consult-list li { padding: 11px 0 11px 22px; border-top: 1px dashed var(--line-dark); color: var(--on-dark); position: relative; }
+.consult-list li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 8px; height: 8px; background: var(--signal); }
+.consult { margin: 16px 0 18px; padding: 14px 16px; border-left: 4px solid var(--signal); background: rgb(255 255 255 / .04); color: var(--white); font-weight: 600; line-height: 1.45; }
 .note { margin-top: 20px; max-width: 70ch; color: var(--on-dark-muted); font-size: .95rem; }
 @media (max-width: 900px) { .price-grid { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .price-rows div { flex-direction: column; gap: 2px; } }
