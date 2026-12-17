@@ -184,12 +184,59 @@
       <h2>Як проходить візит</h2>
       <p>У робочий час можна просто заїхати. Хочете без очікування або потрібен виїзд — зателефонуйте заздалегідь.</p>
     </div>
-    <ol class="steps">
-      <li><span class="step-n" aria-hidden="true">01</span><h3>Приїжджаєте</h3><p>Без запису в робочий час або на узгоджену годину.</p></li>
-      <li><span class="step-n" aria-hidden="true">02</span><h3>Перевірка й адаптація</h3><p>Міряємо шини й пробіг, налаштовуємо тахограф до авто, за потреби міняємо датчик.</p></li>
-      <li><span class="step-n" aria-hidden="true">03</span><h3>Протокол і наклейка</h3><p>Друкуємо протокол і наклейку з QR-кодом, пломбуємо обладнання.</p></li>
-      <li><span class="step-n" aria-hidden="true">04</span><h3>Документи й оплата</h3><p>Готівка, картка або рахунок для компанії. Акт і податкову накладну отримуєте одразу.</p></li>
-    </ol>
+    <div class="route" id="route">
+      <p class="route-status" aria-hidden="true"><span class="rs-dot"></span><span>Крок <b class="rs-n">1</b>/4 · <span class="rs-t">Приїжджаєте</span></span></p>
+
+      <div class="road" aria-hidden="true">
+        <span class="lane"></span>
+        <span class="road-done"></span>
+        <svg class="truck" viewBox="0 0 96 48">
+          <rect x="2" y="6" width="56" height="28" fill="#ffffff"/>
+          <rect x="2" y="6" width="56" height="5" fill="var(--signal)"/>
+          <path d="M60 14h18l12 12v8H60Z" fill="#ffffff"/>
+          <path d="M66 18h10l7 8H66Z" fill="var(--ink)"/>
+          <rect x="58" y="30" width="34" height="5" fill="var(--signal)"/>
+          <circle cx="18" cy="38" r="7" fill="var(--ink)" stroke="#ffffff" stroke-width="3"/>
+          <circle cx="40" cy="38" r="7" fill="var(--ink)" stroke="#ffffff" stroke-width="3"/>
+          <circle cx="78" cy="38" r="7" fill="var(--ink)" stroke="#ffffff" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <ol class="stops">
+        <li class="stop">
+          <span class="marker" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M16 29s-9-8.6-9-15a9 9 0 0 1 18 0c0 6.4-9 15-9 15Z"/><circle cx="16" cy="14" r="3.4"/></svg>
+          </span>
+          <span class="step-n" aria-hidden="true">01</span>
+          <h3>Приїжджаєте</h3>
+          <p>Без запису в робочий час або на узгоджену годину.</p>
+        </li>
+        <li class="stop">
+          <span class="marker" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M4 24a12 12 0 1 1 24 0"/><path d="M16 12v2M8.5 15.5l1.4 1.4M23.5 15.5l-1.4 1.4"/><path d="m16 24 6-7"/><circle cx="16" cy="24" r="2"/></svg>
+          </span>
+          <span class="step-n" aria-hidden="true">02</span>
+          <h3>Перевірка й адаптація</h3>
+          <p>Міряємо шини й пробіг, налаштовуємо тахограф до авто, за потреби міняємо датчик.</p>
+        </li>
+        <li class="stop">
+          <span class="marker" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><rect x="4" y="4" width="9" height="9"/><rect x="19" y="4" width="9" height="9"/><rect x="4" y="19" width="9" height="9"/><path d="M19 19h4v4h-4zM24 24h4v4h-4zM19 26v2M26 19h2"/></svg>
+          </span>
+          <span class="step-n" aria-hidden="true">03</span>
+          <h3>Протокол і наклейка</h3>
+          <p>Друкуємо протокол і наклейку з QR-кодом, пломбуємо обладнання.</p>
+        </li>
+        <li class="stop">
+          <span class="marker" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M7 3h13l6 6v20H7Z"/><path d="M20 3v6h6"/><path d="m11 19 3.5 3.5L21 15"/></svg>
+          </span>
+          <span class="step-n" aria-hidden="true">04</span>
+          <h3>Документи й оплата</h3>
+          <p>Готівка, картка або рахунок для компанії. Акт і податкову накладну отримуєте одразу.</p>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -278,13 +325,13 @@
       </dl>
       <div class="actions">
         <a class="btn btn-signal" href="tel:+380962322363"><svg class="ico" aria-hidden="true"><use href="#i-call"/></svg>Зателефонувати</a>
-        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D0%B2%D1%83%D0%BB.%20%D0%94%D1%83%D0%B1%D0%BD%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0%2C%2010%2C%20%D0%9A%D1%80%D1%83%D0%BF%D0%B0%2C%20%D0%92%D0%BE%D0%BB%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B0%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0&amp;travelmode=driving" target="_blank" rel="noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>Прокласти маршрут</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=ProTaxo%2C%20%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%20%D0%94%D1%83%D0%B1%D0%BD%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0%2C%2010%2C%20%D0%9A%D1%80%D1%83%D0%BF%D0%B0%2C%20%D0%92%D0%BE%D0%BB%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B0%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%2045604&amp;travelmode=driving" target="_blank" rel="noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>Прокласти маршрут</a>
       </div>
     </div>
 
     <div class="where">
       <div class="map" role="region" aria-label="Карта проїзду до ProTaxo">
-        <iframe title="Карта: с. Крупа, вул. Дубнівська, 10, Волинська область" src="https://www.google.com/maps?q=%D0%B2%D1%83%D0%BB.+%D0%94%D1%83%D0%B1%D0%BD%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0,+10,+%D0%9A%D1%80%D1%83%D0%BF%D0%B0,+%D0%92%D0%BE%D0%BB%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe title="Карта: вулиця Дубнівська, 10, Крупа, Волинська область, 45604" src="https://www.google.com/maps?cid=11355706693580665346&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
       <figure><a class="open-photo" href="images/entrance.webp"><img src="images/entrance.webp" srcset="images/entrance-720.webp 720w, images/entrance.webp 1200w" sizes="(max-width: 900px) 92vw, 30vw" loading="lazy" alt="Ворота біля цегляного паркану, за ними видно будівлю з двома боксами" width="1200" height="1600"></a><figcaption>В’їзд на територію</figcaption></figure>
       <figure><a class="open-photo" href="images/boxes.webp"><img src="images/boxes.webp" srcset="images/boxes-720.webp 720w, images/boxes.webp 1200w" sizes="(max-width: 900px) 92vw, 30vw" loading="lazy" alt="Фасад майстерні з двома світлими воротами під темно-зеленим дахом" width="1200" height="1600"></a><figcaption>Бокси майстерні</figcaption></figure>

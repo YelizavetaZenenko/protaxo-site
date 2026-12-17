@@ -142,13 +142,71 @@ copyBtn?.addEventListener('click', async () => {
   copyTimer = setTimeout(() => { label.textContent = 'Скопіювати адресу'; }, 3000);
 });
 
+/* ========== Маршрут візиту: вантажівка їде за прокручуванням ========== */
+
+(() => {
+  const route = $('#route');
+  if (!route || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+  const road = route.querySelector('.road');
+  const truck = route.querySelector('.truck');
+  const stops = [...route.querySelectorAll('.stop')];
+  const markers = stops.map(s => s.querySelector('.marker'));
+  const statusN = route.querySelector('.rs-n');
+  const statusT = route.querySelector('.rs-t');
+  const vertical = matchMedia('(max-width: 760px)');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  let ticking = false, last = -1;
+
+  function update() {
+    ticking = false;
+    const r = route.getBoundingClientRect();
+    const rr = road.getBoundingClientRect();
+    const vh = innerHeight;
+    const isV = vertical.matches;
+    // прогрес 0..1: на компʼютері за коротку ділянку, на телефоні за всю висоту маршруту
+    const p = isV
+      ? clamp((vh * 0.6 - r.top) / Math.max(r.height - vh * 0.15, 1), 0, 1)
+      : clamp((vh * 0.85 - r.top) / (vh * 0.55), 0, 1);
+
+    // центри зупинок уздовж дороги
+    const centers = markers.map(m => {
+      const b = m.getBoundingClientRect();
+      return isV ? b.top + b.height / 2 - rr.top : b.left + b.width / 2 - rr.left;
+    });
+    const pos = p * (centers.length - 1);
+    const i = Math.min(Math.floor(pos), centers.length - 2);
+    const at = centers[i] + (centers[i + 1] - centers[i]) * (pos - i);
+
+    if (isV) {
+      route.style.setProperty('--truck-y', (at - parseFloat(getComputedStyle(truck).height) / 2) + 'px');
+      route.style.setProperty('--ty', at + 'px');
+    } else {
+      route.style.setProperty('--truck-x', (at - parseFloat(getComputedStyle(truck).width) / 2) + 'px');
+      route.style.setProperty('--tx', at + 'px');
+    }
+
+    const reached = Math.floor(pos + 0.02);
+    if (reached !== last) {
+      last = reached;
+      stops.forEach((s, k) => s.classList.toggle('on', k <= reached));
+      statusN.textContent = reached + 1;
+      statusT.textContent = stops[reached].querySelector('h3').textContent;
+    }
+  }
+  const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  route.classList.add('live');
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', () => { last = -1; schedule(); });
+  update();
+})();
+
 /* ========== Поява блоків з кроком (лише без reduced-motion) ========== */
 
 if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.tile, .extras li, .price-group, .steps li, .doc-rows li, .card').forEach(el => {
+  document.querySelectorAll('.tile, .extras li, .price-group, .doc-rows li, .card').forEach(el => {
     el.classList.add('reveal');
     el.style.setProperty('--d', [...el.parentElement.children].indexOf(el) * 60 + 'ms');
     io.observe(el);
