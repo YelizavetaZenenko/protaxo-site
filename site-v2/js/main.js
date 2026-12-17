@@ -1,5 +1,5 @@
 'use strict';
-/* ProTaxo v2 — дані цін і документів, меню, активний пункт, фото, копіювання адреси, поява блоків.
+/* ProTaxo v2 — дані цін і документів, меню, фото, копіювання адреси, поява блоків.
  * Щоб змінити ціни, правте лише масив PRICES нижче. */
 
 /* ======================= ДАНІ ======================= */
@@ -52,18 +52,22 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 document.documentElement.classList.add('js');
 
 const posLabel = n => n + (n === 1 ? ' позиція' : n < 5 ? ' позиції' : ' позицій');
-$('#price-list').innerHTML = PRICES.map(g => `
+const priceList = $('#price-list');
+if (priceList) priceList.innerHTML = PRICES.map(g => `
   <article class="price-group" id="${g.id}">
     <div class="pg-head"><h3>${esc(g.title)}</h3><span>${posLabel(g.rows.length)}</span></div>
     <dl class="price-rows">${g.rows.map(([n, p]) => `<div><dt>${esc(n)}</dt><dd>${esc(p)}</dd></div>`).join('')}</dl>
   </article>`).join('');
-$('#price-note').textContent = PRICE_NOTE;
+if ($('#price-note')) $('#price-note').textContent = PRICE_NOTE;
+// перехід з головної на конкретну групу цін (prices.html#repair): блоки зʼявляються після рендеру
+if (priceList && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
-$('#doc-list').innerHTML = DOCS.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
+if ($('#doc-list')) $('#doc-list').innerHTML = DOCS.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
 
 // Декоративний QR-подібний візерунок для макета наклейки (це не справжній код).
 (() => {
   const svg = $('#qrsvg');
+  if (!svg) return;
   const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
   let r = 7, cells = '';
   for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) {
@@ -89,22 +93,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && nav.classList.contains('visible')) { showMenu(false); menuBtn.focus(); }
 });
 
-// Підсвітка пункту меню для секції, яку зараз видно.
-const links = [...nav.querySelectorAll('a')];
-const sections = links.map(a => $(a.hash));
-let frame = 0;
-function markCurrent() {
-  frame = 0;
-  const line = $('.site-header').offsetHeight + Math.min(innerHeight * 0.3, 220);
-  let current = -1;
-  sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) current = i; });
-  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = links.length - 1;
-  links.forEach((a, i) => i === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
-}
-const schedule = () => { if (!frame) frame = requestAnimationFrame(markCurrent); };
-addEventListener('scroll', schedule, { passive: true });
-addEventListener('resize', schedule);
-markCurrent();
+// Поточну сторінку в меню позначено в HTML (aria-current="page").
 
 /* ===================== ФОТО ===================== */
 
@@ -148,7 +137,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.tile, .extras li, .price-group, .v-step, .doc-rows li, .card').forEach(el => {
+  document.querySelectorAll('.tile, .extras li, .price-group, .doc-rows li, .card').forEach(el => {
     el.classList.add('reveal');
     el.style.setProperty('--d', [...el.parentElement.children].indexOf(el) * 60 + 'ms');
     io.observe(el);
