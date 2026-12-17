@@ -74,6 +74,10 @@ h3 { font-size: clamp(1.6rem, 2.3vw, 2.1rem); font-weight: 800; line-height: .95
 .bar { height: var(--bar); display: flex; align-items: center; gap: 28px; }
 .logo { display: flex; align-items: center; gap: 10px; font: 900 1.75rem/1 var(--f-display); letter-spacing: .02em; color: var(--white); }
 .logo b { color: var(--signal); font-weight: 900; }
+/* Напис PROTAXO як на вивісці над боксом: жирний курсив (Montserrat Black Italic, підвантажено лише літери P R O T A X) */
+.wordmark { font-family: "Montserrat", var(--f-display); font-style: italic; font-weight: 900; letter-spacing: -.015em; text-transform: uppercase; }
+.logo .wordmark { font-size: 1.32rem; line-height: 1; }
+.f-logo.wordmark { font-size: 1.2rem; }
 .logo-mark { display: block; width: 40px; height: 40px; }
 nav { display: flex; gap: clamp(14px, 1.8vw, 28px); margin-left: auto; font: 500 .86rem var(--f-mono); text-transform: uppercase; letter-spacing: .04em; }
 nav a { position: relative; padding: 12px 0; color: var(--on-dark-muted); transition: color .15s; }
@@ -98,6 +102,10 @@ nav a[aria-current]::before { content: ""; position: absolute; left: 0; right: 0
 @media (max-width: 420px) {
   .bar { gap: 10px; }
   .logo { font-size: 1.45rem; gap: 8px; }
+  .logo .wordmark { font-size: 1.1rem; }
+  /* на вузькому екрані кнопка дзвінка лише з іконкою; номер лишається для читачів екрана */
+  .bar-call { width: 48px; padding: 0; justify-content: center; }
+  .bar-call span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .logo-mark { width: 34px; height: 34px; }
   .bar-call { padding-inline: .8em; font-size: .92rem; }
 }
@@ -123,7 +131,7 @@ h1 .l3 { color: var(--signal); }
 .hero .actions { margin-top: 30px; }
 
 .panel {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: grid; grid-template-columns: minmax(max-content, 1.25fr) repeat(3, minmax(0, 1fr));
   margin-top: clamp(48px, 7vw, 96px);
   border: 1px solid var(--line-dark); background: rgb(2 27 38 / .78); backdrop-filter: blur(6px);
 }
@@ -131,13 +139,14 @@ h1 .l3 { color: var(--signal); }
 .panel > div + div { border-left: 1px solid var(--line-dark); }
 .panel dt { font: 500 .78rem var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--signal); margin-bottom: 6px; }
 .panel dd { font-weight: 600; font-size: 1rem; line-height: 1.35; }
+.panel dd.one-line { white-space: nowrap; }
 
 @media (max-width: 900px) {
   .hero { padding-top: 0; }
   .hero-photo { position: relative; inset: auto; height: 46vh; min-height: 260px; }
   .hero-photo::after { background: linear-gradient(0deg, var(--ink) 0%, rgb(2 27 38 / .3) 40%, transparent 70%); }
   .hero-inner { margin-top: -64px; }
-  .panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel { grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr); }
   .panel > div:nth-child(3) { border-left: 0; }
   .panel > div:nth-child(n+3) { border-top: 1px solid var(--line-dark); }
 }
@@ -145,8 +154,10 @@ h1 .l3 { color: var(--signal); }
   h1 { font-size: clamp(3.1rem, 17vw, 4.6rem); }
   h1 .l2 { -webkit-text-stroke-width: 1.5px; }
   .hero .actions .btn { flex: 1 1 100%; }
-  .panel { grid-template-columns: 1fr; }
+  .panel { grid-template-columns: minmax(0, 1fr); }
   .panel > div + div { border-left: 0; border-top: 1px solid var(--line-dark); }
+  .panel > div { padding-inline: 16px; }
+  .panel dd.one-line { font-size: min(.94rem, 4.1vw); }
 }
 
 /* стрічка «на виїзд» */
