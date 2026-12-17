@@ -142,73 +142,13 @@ copyBtn?.addEventListener('click', async () => {
   copyTimer = setTimeout(() => { label.textContent = 'Скопіювати адресу'; }, 3000);
 });
 
-/* ========== Маршрут візиту: вантажівка їде за прокручуванням ========== */
-
-(() => {
-  const route = $('#route');
-  if (!route || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-  const road = route.querySelector('.road');
-  const truck = route.querySelector('.truck');
-  const stops = [...route.querySelectorAll('.stop')];
-  const markers = stops.map(s => s.querySelector('.marker'));
-  const statusN = route.querySelector('.rs-n');
-  const statusT = route.querySelector('.rs-t');
-  const vertical = matchMedia('(max-width: 760px)');
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  let ticking = false, last = -1;
-
-  function update() {
-    ticking = false;
-    const rr = road.getBoundingClientRect();
-    const vh = innerHeight;
-    const isV = vertical.matches;
-
-    // центри зупинок уздовж дороги
-    const centers = markers.map(m => {
-      const b = m.getBoundingClientRect();
-      return isV ? b.top + b.height / 2 - rr.top : b.left + b.width / 2 - rr.left;
-    });
-    const first = centers[0], lastC = centers[centers.length - 1];
-
-    let at;
-    if (isV) {
-      // телефон: вантажівка тримається на рівні середини екрана
-      at = clamp(vh * 0.55 - rr.top, first, lastC);
-    } else {
-      // компʼютер: рух починається, коли дорога на 75% висоти екрана, і закінчується на 30%;
-      // кожна ділянка між зупинками займає однакове прокручування
-      const p = clamp((vh * 0.75 - (rr.top + rr.height / 2)) / (vh * 0.45), 0, 1);
-      at = first + (lastC - first) * p;
-    }
-
-    const len = isV ? rr.height : rr.width;
-    route.style.setProperty('--pf', (at / len).toFixed(4));
-    if (isV) route.style.setProperty('--truck-y', (at - parseFloat(getComputedStyle(truck).height) / 2) + 'px');
-    else route.style.setProperty('--truck-x', (at - parseFloat(getComputedStyle(truck).width) / 2) + 'px');
-
-    // зупинка загоряється, коли вантажівка до неї доїхала
-    const reached = Math.max(0, centers.filter(c => c <= at + 2).length - 1);
-    if (reached !== last) {
-      last = reached;
-      stops.forEach((s, k) => s.classList.toggle('on', k <= reached));
-      statusN.textContent = reached + 1;
-      statusT.textContent = stops[reached].querySelector('h3').textContent;
-    }
-  }
-  const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  route.classList.add('live');
-  addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', () => { last = -1; schedule(); });
-  update();
-})();
-
 /* ========== Поява блоків з кроком (лише без reduced-motion) ========== */
 
 if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.tile, .extras li, .price-group, .doc-rows li, .card').forEach(el => {
+  document.querySelectorAll('.tile, .extras li, .price-group, .v-step, .doc-rows li, .card').forEach(el => {
     el.classList.add('reveal');
     el.style.setProperty('--d', [...el.parentElement.children].indexOf(el) * 60 + 'ms');
     io.observe(el);
