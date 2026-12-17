@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&amp;text=PROTAX&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202612172345">
+<link rel="stylesheet" href="css/style.css?v=202612180010">
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти до змісту</a>
@@ -67,6 +67,15 @@
         <li>модель і серійний номер тахографа</li>
         <li>дата наступної періодичної перевірки</li>
       </ul>
+      <div class="qr-how">
+        <h2>Протокол завжди під рукою</h2>
+        <p>Паперовий протокол загубився, залишився в офісі чи в іншій машині? Нічого шукати не треба: дані протоколу зберігаються в нас і відкриваються з наклейки на тахографі будь-коли, без дзвінка й поїздки до сервісу.</p>
+        <ol>
+          <li><span><b>Наведіть камеру</b> телефона на QR-код на наклейці</span></li>
+          <li><span><b>Відкрийте посилання</b>, що з'явиться на екрані</span></li>
+          <li><span><b>Перегляньте протокол</b>: дані перевірки, авто й тахографа</span></li>
+        </ol>
+      </div>
     </div>
     <figure class="qr-scene">
       <svg class="qr-svg" viewBox="0 0 560 500" aria-hidden="true" focusable="false">
@@ -121,7 +130,7 @@
     <g clip-path="url(#qr-frame)">
       <path d="M-10 486 L-10 392 C30 368 82 356 124 364 L176 486 Z" class="sleeve"/>
       <path d="M2 394 C38 374 84 364 122 370" class="cuff"/>
-      <path d="M58 300 C36 318 34 360 56 382 C80 402 132 398 160 374 C178 356 182 326 170 304 Z" class="hand"/>
+      <path d="M50 212 C24 214 10 240 12 272 C14 322 26 368 62 392 C98 410 146 400 168 372 C184 352 184 322 170 300 L50 300 Z" class="hand"/>
     </g>
     <g transform="translate(-296 0)">
       <rect x="336" y="44" width="148" height="290" rx="24" class="ph-body"/>
@@ -137,11 +146,13 @@
     </g>
     <g class="row" style="--i:0"><text x="58" y="218" class="t-lbl">№ протоколу</text><rect x="58" y="222" width="104" height="6" rx="2" class="ph-bar"/></g><g class="row" style="--i:1"><text x="58" y="236" class="t-lbl">Держномер</text><rect x="58" y="240" width="90" height="6" rx="2" class="ph-bar"/></g><g class="row" style="--i:2"><text x="58" y="254" class="t-lbl">VIN</text><rect x="58" y="258" width="116" height="6" rx="2" class="ph-bar"/></g><g class="row" style="--i:3"><text x="58" y="272" class="t-lbl">Тахограф</text><rect x="58" y="276" width="98" height="6" rx="2" class="ph-bar"/></g><g class="row" style="--i:4"><text x="58" y="290" class="t-lbl">Наступна перевірка</text><rect x="58" y="294" width="84" height="6" rx="2" class="ph-bar"/></g>
     <!-- пальці обхоплюють лівий край телефона, великий палець справа -->
-    <rect x="26" y="222" width="36" height="24" rx="12" class="hand"/>
-    <rect x="24" y="250" width="38" height="24" rx="12" class="hand"/>
-    <rect x="26" y="278" width="36" height="24" rx="12" class="hand"/>
-    <rect x="30" y="306" width="32" height="22" rx="11" class="hand"/>
-    <path d="M150 352 C156 322 166 296 180 284 C192 274 206 284 202 298 C196 318 186 340 172 362 Z" class="hand"/>
+    <g transform="rotate(-5 24 229)"><path d="M24 218 H57 A11 11 0 0 1 57 240 H24" class="hand"/><rect x="48" y="222" width="13" height="14" rx="4.5" class="nail"/><path d="M41 223 v12" class="crease"/></g>
+    <g transform="rotate(0 22 254)"><path d="M22 242.5 H58.5 A11.5 11.5 0 0 1 58.5 265.5 H22" class="hand"/><rect x="49.5" y="246.5" width="13" height="15" rx="4.5" class="nail"/><path d="M42.5 247.5 v13" class="crease"/></g>
+    <g transform="rotate(4 24 279)"><path d="M24 268 H56 A11 11 0 0 1 56 290 H24" class="hand"/><rect x="47" y="272" width="13" height="14" rx="4.5" class="nail"/><path d="M40 273 v12" class="crease"/></g>
+    <g transform="rotate(9 28 302)"><path d="M28 293 H51 A9 9 0 0 1 51 311 H28" class="hand"/><rect x="42" y="297" width="13" height="10" rx="4.5" class="nail"/><path d="M35 298 v8" class="crease"/></g>
+    <path d="M146 362 C150 332 160 302 174 286 C182 276 197 277 201 288 C205 299 199 314 191 328 C183 344 175 358 167 370 Z" class="hand"/>
+    <ellipse cx="191" cy="292" rx="6.5" ry="8.5" transform="rotate(28 191 292)" class="nail"/>
+    <path d="M176 318 c5 3 10 4 15 3" class="crease"/>
   </g>
 </svg>
       <figcaption>Як це виглядає: телефон сканує QR на наклейці ProTaxo й відкриває сторінку протоколу. Дані на наклейці умовні.</figcaption>
@@ -185,6 +196,6 @@
     <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="m5 5 14 14M5 19 19 5"/></symbol>
   </defs>
 </svg>
-<script src="js/main.js?v=202612172345" defer></script>
+<script src="js/main.js?v=202612180010" defer></script>
 </body>
 </html>
