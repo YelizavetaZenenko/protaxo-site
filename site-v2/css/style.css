@@ -7,9 +7,9 @@
   --ink-2: #062a3a;
   --paper: #f5f1e6;
   --white: #ffffff;
-  --green: #0c8a12;       /* насичений зелений для заливок і ліній */
-  --green-dark: #0a7a0e;  /* зелений текст на світлому тлі */
-  --signal: #22e51b;      /* неон, як на вивісці */
+  --green: #118a10;       /* темний зелений для заливок під білим текстом */
+  --green-dark: #0f7f0e;  /* зелений текст на світлому тлі */
+  --signal: #19a817;      /* зелений вивіски, трохи темніший */
   /* семантичні */
   --on-dark: #e8f0f1;
   --on-dark-muted: #a9bfc3;
@@ -43,7 +43,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 a, button { touch-action: manipulation; }
 ::selection { background: var(--signal); color: var(--ink); }
 :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
-.paper :focus-visible, .green :focus-visible { outline-color: var(--ink); }
+.paper :focus-visible { outline-color: var(--ink); }
+.green :focus-visible { outline-color: var(--white); }
 
 .wrap { width: var(--wrap); margin-inline: auto; }
 .ico { width: 1.2em; height: 1.2em; flex: none; }
@@ -114,7 +115,7 @@ nav a[aria-current]::before { content: ""; position: absolute; left: 0; right: 0
     linear-gradient(0deg, var(--ink) 0%, transparent 30%);
 }
 .tag { display: inline-flex; align-items: center; gap: 10px; font: 500 .86rem var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--on-dark-muted); }
-.dot { width: 10px; height: 10px; background: var(--signal); box-shadow: 0 0 0 4px rgb(34 229 27 / .25); }
+.dot { width: 10px; height: 10px; background: var(--signal); box-shadow: 0 0 0 4px rgb(25 168 23 / .3); }
 h1 { margin: 18px 0 24px; font-size: clamp(3.6rem, 10.5vw, 10.5rem); line-height: .84; }
 h1 span { display: block; }
 h1 .l2 { color: transparent; -webkit-text-stroke: 2px var(--white); paint-order: stroke; }
@@ -164,7 +165,7 @@ h1 .l3 { color: var(--signal); }
 .section { padding-block: clamp(64px, 9vw, 128px); }
 .paper { background: var(--paper); color: var(--on-paper); }
 .dark { background: var(--ink); color: var(--on-dark); }
-.green { background: var(--signal); color: var(--ink); }
+.green { background: var(--green); color: var(--white); }
 
 .sec-head {
   display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 6px 24px;
@@ -173,7 +174,7 @@ h1 .l3 { color: var(--signal); }
 }
 .sec-head .num { font: 700 clamp(1rem, 1.4vw, 1.2rem) var(--f-mono); color: var(--green-dark); padding-bottom: .5em; }
 .dark .sec-head .num { color: var(--signal); }
-.on-green .num { color: var(--ink); }
+.on-green .num { color: var(--white); }
 .sec-head h2 { font-size: clamp(3rem, 7.5vw, 7rem); }
 .sec-head p { grid-column: 2; max-width: 40em; font-size: 1.08rem; }
 .paper .sec-head p { color: var(--on-paper-muted); }
@@ -274,10 +275,10 @@ h1 .l3 { color: var(--signal); }
 /* ---------- QR ---------- */
 .qr-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .green h2 { font-size: clamp(2.8rem, 6vw, 5.6rem); }
-.green .lead { color: var(--ink); font-size: 1.12rem; }
+.green .lead { color: var(--white); font-size: 1.12rem; }
 .checks { margin-top: 26px; display: grid; gap: 12px; }
 .checks li { position: relative; padding-left: 32px; font-weight: 600; }
-.checks li::before { content: ""; position: absolute; left: 0; top: .32em; width: 16px; height: 16px; border: 2px solid var(--ink); background: linear-gradient(var(--ink), var(--ink)) center / 6px 6px no-repeat; }
+.checks li::before { content: ""; position: absolute; left: 0; top: .32em; width: 16px; height: 16px; border: 2px solid var(--white); background: linear-gradient(var(--white), var(--white)) center / 6px 6px no-repeat; }
 .sticker { justify-self: center; }
 .label {
   display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 22px; align-items: center;
@@ -289,7 +290,7 @@ h1 .l3 { color: var(--signal); }
 .label dt { color: #4e5d63; }
 .label dd { font: 700 .92rem var(--f-mono); }
 .label .t { grid-column: 1 / -1; color: #111; font: 900 1.5rem/1 var(--f-display); text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid #111; }
-.sticker figcaption { margin-top: 30px; text-align: center; font: 500 .85rem var(--f-mono); color: var(--ink); }
+.sticker figcaption { margin-top: 30px; text-align: center; font: 500 .85rem var(--f-mono); color: var(--white); }
 @media (max-width: 900px) { .qr-grid { grid-template-columns: 1fr; } }
 @media (max-width: 440px) {
   .label { grid-template-columns: 90px minmax(0, 1fr); gap: 14px; padding: 16px; box-shadow: 8px 8px 0 var(--ink); transform: rotate(-2deg); }
