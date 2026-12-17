@@ -9,3 +9,7 @@ desktop.ini
 .DS_Store
 
 sample-label.png
+# генерується tools/build_errors.py (локально й у GitHub Actions)
+site-v2/errors.html
+site-v2/errors/
+site-v2/sitemap.xml
