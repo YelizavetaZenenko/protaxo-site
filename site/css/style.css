@@ -26,6 +26,7 @@ body {
 p, h1, h2, h3, figure, dl, dd, ol, ul { margin: 0; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
+a, button, summary { touch-action: manipulation; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
 ::selection { background: #b7f5d1; color: var(--ink); }
 
@@ -61,8 +62,9 @@ h2.center::after { transform: scaleX(-1); }
   min-height: 52px; padding: .7em 1.25em;
   background: var(--green); color: #fff; border: 2px solid var(--green); border-radius: 10px;
   font-weight: 700; font-size: 1.05rem; letter-spacing: -.015em; white-space: nowrap;
-  transition: background-color .18s, border-color .18s, box-shadow .18s;
+  transition: background-color .18s, border-color .18s, box-shadow .18s, transform .12s;
 }
+.button:active { transform: scale(.97); }
 .button:hover { background: var(--green-dark); border-color: var(--green-dark); box-shadow: 0 4px 16px #002c2821; }
 .button.border { background: #fff; color: var(--green-dark); }
 .button.border:hover { background: #e9f8ef; }
@@ -346,9 +348,12 @@ details[open] summary, summary:hover { color: var(--green-dark); }
 .photos figcaption { margin-top: 10px; font-weight: 650; }
 
 .contact-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start;
   margin-top: clamp(32px, 3.5vw, 56px); padding-top: clamp(28px, 3vw, 48px); border-top: 1px solid var(--line);
 }
-.contact-info dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 32px; }
+.contact-info dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
+.map { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--shade); aspect-ratio: 4 / 3; }
+.map iframe { display: block; width: 100%; height: 100%; border: 0; }
 .contact-info dt { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 1.15rem; margin-bottom: 4px; }
 .contact-info dt .ico { color: var(--green); }
 .contact-info dd { font-size: 1.08rem; }
@@ -360,7 +365,7 @@ details[open] summary, summary:hover { color: var(--green-dark); }
 .js .copy-address { display: inline-flex; }
 
 
-@media (max-width: 1000px) { .contact-info dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } .map { aspect-ratio: 16 / 10; } }
 @media (max-width: 560px) { .contact-info dl { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
   .photos { grid-template-columns: 1fr; }
@@ -390,7 +395,11 @@ body:has(.viewer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .service:hover svg { transform: translateY(-4px); }
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal {
+    opacity: 0; transform: translateY(12px);
+    transition: opacity .35s cubic-bezier(.2, .7, .3, 1), transform .35s cubic-bezier(.2, .7, .3, 1);
+    transition-delay: var(--d, 0ms);
+  }
   .reveal.in { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
