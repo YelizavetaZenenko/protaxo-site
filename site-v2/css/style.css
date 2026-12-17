@@ -625,3 +625,5 @@ body:has(.viewer[open]) { overflow: hidden; }
   .cart-btn + .bar-call { margin-left: auto; }
   .cart-n { top: -4px; right: -4px; }
 }
+
+.qr-kicker { margin-bottom: 6px; font: 800 clamp(1.6rem, 3vw, 2.4rem)/1 var(--f-display); text-transform: uppercase; letter-spacing: .01em; color: var(--ink); }
