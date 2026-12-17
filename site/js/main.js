@@ -167,6 +167,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
   }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.service, .extras > div, .steps li, .docs > div').forEach(el => {
     el.classList.add('reveal');
+    el.style.setProperty('--d', [...el.parentElement.children].indexOf(el) * 40 + 'ms');
     io.observe(el);
   });
 }

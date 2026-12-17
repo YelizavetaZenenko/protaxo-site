@@ -7,3 +7,6 @@ protaxo-site/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# локальні скіли Claude
+.claude/
