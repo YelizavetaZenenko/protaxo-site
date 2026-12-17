@@ -8,7 +8,8 @@
 - Гострі кути, видима сітка, плитки послуг (bento), циферблат-спідометр, ціни видно всі одразу.
 - Контраст тексту не нижче 4.5:1; анімації вимикаються, якщо в системі ввімкнено «зменшити рух».
 
-Не публікується: GitHub Pages викладає лише папку `site/`.
+Публікується на GitHub Pages: https://yelizavetazenenko.github.io/protaxo-site/ (workflow `.github/workflows/pages.yml`).
+Після купівлі домену замініть цю адресу в `canonical`, `og:url`, `og:image`, `robots.txt` і `sitemap.xml`.
 Ціни правляться в `js/main.js` (масив `PRICES`), так само як у `site/`.
 
 Сторінки:
