@@ -159,33 +159,35 @@ copyBtn?.addEventListener('click', async () => {
 
   function update() {
     ticking = false;
-    const r = route.getBoundingClientRect();
     const rr = road.getBoundingClientRect();
     const vh = innerHeight;
     const isV = vertical.matches;
-    // прогрес 0..1: на компʼютері за коротку ділянку, на телефоні за всю висоту маршруту
-    const p = isV
-      ? clamp((vh * 0.6 - r.top) / Math.max(r.height - vh * 0.15, 1), 0, 1)
-      : clamp((vh * 0.85 - r.top) / (vh * 0.55), 0, 1);
 
     // центри зупинок уздовж дороги
     const centers = markers.map(m => {
       const b = m.getBoundingClientRect();
       return isV ? b.top + b.height / 2 - rr.top : b.left + b.width / 2 - rr.left;
     });
-    const pos = p * (centers.length - 1);
-    const i = Math.min(Math.floor(pos), centers.length - 2);
-    const at = centers[i] + (centers[i + 1] - centers[i]) * (pos - i);
+    const first = centers[0], lastC = centers[centers.length - 1];
 
+    let at;
     if (isV) {
-      route.style.setProperty('--truck-y', (at - parseFloat(getComputedStyle(truck).height) / 2) + 'px');
-      route.style.setProperty('--ty', at + 'px');
+      // телефон: вантажівка тримається на рівні середини екрана
+      at = clamp(vh * 0.55 - rr.top, first, lastC);
     } else {
-      route.style.setProperty('--truck-x', (at - parseFloat(getComputedStyle(truck).width) / 2) + 'px');
-      route.style.setProperty('--tx', at + 'px');
+      // компʼютер: рух починається, коли дорога на 75% висоти екрана, і закінчується на 30%;
+      // кожна ділянка між зупинками займає однакове прокручування
+      const p = clamp((vh * 0.75 - (rr.top + rr.height / 2)) / (vh * 0.45), 0, 1);
+      at = first + (lastC - first) * p;
     }
 
-    const reached = Math.floor(pos + 0.02);
+    const len = isV ? rr.height : rr.width;
+    route.style.setProperty('--pf', (at / len).toFixed(4));
+    if (isV) route.style.setProperty('--truck-y', (at - parseFloat(getComputedStyle(truck).height) / 2) + 'px');
+    else route.style.setProperty('--truck-x', (at - parseFloat(getComputedStyle(truck).width) / 2) + 'px');
+
+    // зупинка загоряється, коли вантажівка до неї доїхала
+    const reached = Math.max(0, centers.filter(c => c <= at + 2).length - 1);
     if (reached !== last) {
       last = reached;
       stops.forEach((s, k) => s.classList.toggle('on', k <= reached));
