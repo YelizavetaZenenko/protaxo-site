@@ -1,0 +1,149 @@
+'use strict';
+/* Магазин: пошук і фільтр каталогу, галерея товару, кошик.
+ * Кошик зберігається лише в цьому браузері (localStorage). Замовлення надсилається
+ * повідомленням у WhatsApp або копіюється для Viber / Telegram — сервера немає. */
+(() => {
+  const $ = s => document.querySelector(s);
+  const PHONE_WA = '380962322363';
+  const KEY = 'protaxo-cart';
+  const money = v => v.toLocaleString('uk-UA').replace(/\u00a0/g, ' ') + ' грн';
+
+  /* ---------- каталог: пошук і фільтр ---------- */
+  const list = $('#p-list'), q = $('#p-q');
+  if (list && q) {
+    const c = $('#p-c'), count = $('#p-count'), none = $('#p-none');
+    const cards = [...list.children];
+    const norm = s => s.toLowerCase().replace(/[’'`ʼ]/g, '').replace(/\s+/g, ' ').trim();
+    const params = new URLSearchParams(location.search);
+    q.value = params.get('q') || '';
+    c.value = params.get('c') || '';
+    const apply = () => {
+      const words = norm(q.value).split(' ').filter(Boolean);
+      let shown = 0;
+      cards.forEach(li => {
+        const ok = (!c.value || li.dataset.cat === c.value) && words.every(w => norm(li.dataset.search).includes(w));
+        li.hidden = !ok;
+        if (ok) shown++;
+      });
+      count.textContent = words.length || c.value ? `Знайдено товарів: ${shown}` : `Товарів у каталозі: ${cards.length}`;
+      none.hidden = shown > 0;
+      const p = new URLSearchParams();
+      if (q.value.trim()) p.set('q', q.value.trim());
+      if (c.value) p.set('c', c.value);
+      history.replaceState(null, '', p.toString() ? '?' + p : location.pathname);
+    };
+    q.addEventListener('input', apply);
+    c.addEventListener('change', apply);
+    q.form.addEventListener('submit', e => { e.preventDefault(); apply(); });
+    q.form.addEventListener('reset', () => setTimeout(apply));
+    apply();
+  }
+
+  /* ---------- галерея товару ---------- */
+  const main = $('#p-main');
+  document.querySelectorAll('.p-thumb').forEach(b => b.addEventListener('click', () => {
+    main.src = b.dataset.src;
+    document.querySelectorAll('.p-thumb').forEach(x => x.removeAttribute('aria-current'));
+    b.setAttribute('aria-current', 'true');
+  }));
+
+  /* ---------- кошик ---------- */
+  const dlg = $('#cart');
+  if (!dlg) return;
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch { cart = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch { /* приватний режим */ } };
+
+  function render() {
+    const n = cart.reduce((s, i) => s + i.qty, 0);
+    const badge = $('#cart-n');
+    badge.textContent = n;
+    badge.hidden = n === 0;
+    $('#cart-open').setAttribute('aria-label', n ? `Кошик, товарів: ${n}` : 'Кошик');
+    $('#cart-empty').hidden = n > 0;
+    $('#cart-foot').hidden = n === 0;
+    const ul = $('#cart-list');
+    ul.replaceChildren();
+    cart.forEach((it, idx) => {
+      const li = document.createElement('li');
+      li.className = 'cart-item';
+      const name = document.createElement('span');
+      name.className = 'ci-name';
+      name.textContent = it.name;
+      const qty = document.createElement('span');
+      qty.className = 'ci-qty';
+      const minus = Object.assign(document.createElement('button'), { type: 'button', textContent: '−', ariaLabel: `Менше: ${it.name}` });
+      const val = Object.assign(document.createElement('output'), { textContent: it.qty });
+      const plus = Object.assign(document.createElement('button'), { type: 'button', textContent: '+', ariaLabel: `Більше: ${it.name}` });
+      minus.addEventListener('click', () => { it.qty--; if (it.qty < 1) cart.splice(idx, 1); save(); render(); });
+      plus.addEventListener('click', () => { it.qty = Math.min(it.qty + 1, 99); save(); render(); });
+      qty.append(minus, val, plus);
+      const sum = document.createElement('span');
+      sum.className = 'ci-sum';
+      sum.textContent = it.price ? money(it.price * it.qty) : 'ціну уточнимо';
+      const del = Object.assign(document.createElement('button'), { type: 'button', className: 'ci-del', ariaLabel: `Прибрати: ${it.name}` });
+      del.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>';
+      del.addEventListener('click', () => { cart.splice(idx, 1); save(); render(); });
+      li.append(name, qty, sum, del);
+      ul.append(li);
+    });
+    const total = cart.reduce((s, i) => s + (i.price || 0) * i.qty, 0);
+    const unknown = cart.some(i => !i.price);
+    $('#cart-total').textContent = (total ? money(total) : '') + (unknown ? (total ? ' + ' : '') + 'ціну уточнимо' : '');
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-add]');
+    if (!btn) return;
+    const item = JSON.parse(btn.dataset.add);
+    const found = cart.find(i => i.slug === item.slug);
+    if (found) { found.qty = Math.min(found.qty + 1, 99); found.price = item.price; found.name = item.name; }
+    else cart.push({ ...item, qty: 1 });
+    save();
+    render();
+    const old = btn.lastChild.textContent;
+    btn.lastChild.textContent = 'Додано';
+    btn.classList.add('is-added');
+    setTimeout(() => { btn.lastChild.textContent = old; btn.classList.remove('is-added'); }, 1400);
+  });
+
+  $('#cart-open').addEventListener('click', () => { $('#cart-msg').textContent = ''; dlg.showModal(); });
+  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  function orderText() {
+    const f = $('#cart-form');
+    const lines = ['Замовлення з сайту ProTaxo:', ''];
+    cart.forEach((i, n) => lines.push(`${n + 1}. ${i.name} — ${i.qty} шт.` + (i.price ? ` × ${money(i.price)}` : ' (ціну уточнити)')));
+    const total = cart.reduce((s, i) => s + (i.price || 0) * i.qty, 0);
+    if (total) lines.push('', `Разом: ${money(total)}` + (cart.some(i => !i.price) ? ' + позиції без ціни' : ''));
+    const name = f.name.value.trim(), phone = f.phone.value.trim(), note = f.note.value.trim();
+    if (name || phone || note) lines.push('');
+    if (name) lines.push(`Ім'я: ${name}`);
+    if (phone) lines.push(`Телефон: ${phone}`);
+    if (note) lines.push(`Коментар: ${note}`);
+    return lines.join('\n');
+  }
+
+  $('#cart-form').addEventListener('submit', e => {
+    e.preventDefault();
+    window.open(`https://wa.me/${PHONE_WA}?text=${encodeURIComponent(orderText())}`, '_blank', 'noopener');
+    $('#cart-msg').textContent = 'Відкриваємо WhatsApp. Натисніть «Надіслати» в чаті.';
+  });
+
+  $('#cart-copy').addEventListener('click', async () => {
+    const msg = $('#cart-msg');
+    try {
+      await navigator.clipboard.writeText(orderText());
+      msg.replaceChildren('Скопійовано. Відкрийте ',
+        Object.assign(document.createElement('a'), { href: 'viber://chat?number=%2B380962322363', textContent: 'Viber' }), ' або ',
+        Object.assign(document.createElement('a'), { href: 'https://t.me/+380962322363', textContent: 'Telegram', target: '_blank', rel: 'noopener' }),
+        ' і вставте повідомлення в чат.');
+    } catch {
+      msg.textContent = 'Не вдалося скопіювати. Зателефонуйте нам: +38 096 232 23 63.';
+    }
+  });
+
+  window.addEventListener('storage', ev => { if (ev.key === KEY) { try { cart = JSON.parse(ev.newValue) || []; } catch { cart = []; } render(); } });
+  render();
+})();
