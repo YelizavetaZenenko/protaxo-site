@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&amp;text=PROTAX&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202612172330">
+<link rel="stylesheet" href="css/style.css?v=202612172345">
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти до змісту</a>
@@ -56,6 +56,7 @@
 <section id="qr" class="section green">
   <div class="wrap qr-grid">
     <div>
+      <p class="qr-kicker">Загубили протокол? Не біда.</p>
       <div class="sec-head on-green">
         <h1>QR-перевірка протоколу</h1>
       </div>
@@ -71,6 +72,7 @@
       <svg class="qr-svg" viewBox="0 0 560 500" aria-hidden="true" focusable="false">
   <rect x="18" y="18" width="528" height="468" rx="26" class="shadow"/>
   <rect x="8" y="8" width="528" height="468" rx="26" class="paper"/>
+  <defs><clipPath id="qr-frame"><rect x="8" y="8" width="528" height="468" rx="26"/></clipPath></defs>
   <g class="spark s-a"><path d="M214 72l5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/></g>
   <g class="spark s-b"><path d="M228 400l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/></g>
   <circle cx="222" cy="160" r="6" class="dot-g"/><circle cx="34" cy="420" r="4" class="dot-k"/>
@@ -115,9 +117,11 @@
 
   <!-- рука з телефоном -->
   <g class="phone">
-    <g transform="translate(524 0) scale(-1 1)">
-      <path d="M520 330c-30 0-62 10-86 30l-10 70h110Z" class="sleeve"/>
-      <path d="M430 352c4 26 6 42 4 58" class="cuff"/>
+    <!-- рука: рукав з нижнього лівого кута, обрізаний рамкою; долоня під телефоном -->
+    <g clip-path="url(#qr-frame)">
+      <path d="M-10 486 L-10 392 C30 368 82 356 124 364 L176 486 Z" class="sleeve"/>
+      <path d="M2 394 C38 374 84 364 122 370" class="cuff"/>
+      <path d="M58 300 C36 318 34 360 56 382 C80 402 132 398 160 374 C178 356 182 326 170 304 Z" class="hand"/>
     </g>
     <g transform="translate(-296 0)">
       <rect x="336" y="44" width="148" height="290" rx="24" class="ph-body"/>
@@ -132,10 +136,12 @@
       <text x="410" y="194" text-anchor="middle" class="t-valid">ПРОТОКОЛ ДІЙСНИЙ</text>
     </g>
     <g class="row" style="--i:0"><text x="58" y="218" class="t-lbl">№ протоколу</text><rect x="58" y="222" width="104" height="6" rx="2" class="ph-bar"/></g><g class="row" style="--i:1"><text x="58" y="236" class="t-lbl">Держномер</text><rect x="58" y="240" width="90" height="6" rx="2" class="ph-bar"/></g><g class="row" style="--i:2"><text x="58" y="254" class="t-lbl">VIN</text><rect x="58" y="258" width="116" height="6" rx="2" class="ph-bar"/></g><g class="row" style="--i:3"><text x="58" y="272" class="t-lbl">Тахограф</text><rect x="58" y="276" width="98" height="6" rx="2" class="ph-bar"/></g><g class="row" style="--i:4"><text x="58" y="290" class="t-lbl">Наступна перевірка</text><rect x="58" y="294" width="84" height="6" rx="2" class="ph-bar"/></g>
-    <g transform="translate(524 22) scale(-1 1)">
-      <path d="M454 286c22-4 44 4 52 22 8 20-2 40-22 46l-48 6c-14 2-22-10-18-22Z" class="hand"/>
-      <path d="M334 238c-12 4-18 18-12 30l10 16c6 10 20 10 26 2" class="thumb"/>
-    </g>
+    <!-- пальці обхоплюють лівий край телефона, великий палець справа -->
+    <rect x="26" y="222" width="36" height="24" rx="12" class="hand"/>
+    <rect x="24" y="250" width="38" height="24" rx="12" class="hand"/>
+    <rect x="26" y="278" width="36" height="24" rx="12" class="hand"/>
+    <rect x="30" y="306" width="32" height="22" rx="11" class="hand"/>
+    <path d="M150 352 C156 322 166 296 180 284 C192 274 206 284 202 298 C196 318 186 340 172 362 Z" class="hand"/>
   </g>
 </svg>
       <figcaption>Як це виглядає: телефон сканує QR на наклейці ProTaxo й відкриває сторінку протоколу. Дані на наклейці умовні.</figcaption>
@@ -179,6 +185,6 @@
     <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="m5 5 14 14M5 19 19 5"/></symbol>
   </defs>
 </svg>
-<script src="js/main.js?v=202612172330" defer></script>
+<script src="js/main.js?v=202612172345" defer></script>
 </body>
 </html>
