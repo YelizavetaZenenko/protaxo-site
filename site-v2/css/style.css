@@ -373,7 +373,6 @@ h1 .l3 { color: var(--signal); }
 .facts-list dd a { border-bottom: 1px solid var(--signal); }
 /* месенджери: усі на одному номері */
 .messengers { display: grid; gap: 8px; max-width: 240px; }
-.facts-list .messengers .msg-num { font: 500 .8rem var(--f-mono); letter-spacing: .04em; white-space: nowrap; }
 .facts-list .messengers a.msg {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
   border: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark);
@@ -409,7 +408,10 @@ h1 .l3 { color: var(--signal); }
   .open-photo img { min-height: 260px; aspect-ratio: 3 / 4; }
 }
 @media (max-width: 560px) {
-  .facts-list { grid-template-columns: 1fr; }
+  /* адреса й графік на всю ширину, а месенджери завжди праворуч від email */
+  .facts-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 14px; }
+  .facts-list > div:nth-child(-n+2) { grid-column: 1 / -1; }
+  .facts-list .messengers a.msg { padding: 0 10px; }
   .contact-row .actions .btn { flex: 1 1 100%; }
   .map, .map iframe { min-height: 300px; }
 }
