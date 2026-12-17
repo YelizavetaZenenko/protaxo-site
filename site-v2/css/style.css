@@ -262,6 +262,12 @@ h1 .l3 { color: var(--signal); }
 .consult-list li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 8px; height: 8px; background: var(--signal); }
 .consult { margin: 16px 0 18px; padding: 14px 16px; border-left: 4px solid var(--signal); background: rgb(255 255 255 / .04); color: var(--white); font-weight: 600; line-height: 1.45; }
 .note { margin-top: 20px; max-width: 70ch; color: var(--on-dark-muted); font-size: .95rem; }
+/* помітна позначка над цінами */
+.vat-badge {
+  display: inline-flex; align-items: center; gap: 12px; margin-bottom: 24px; padding: 12px 20px;
+  background: var(--signal); color: var(--ink); box-shadow: 6px 6px 0 var(--white);
+  font: 900 clamp(1.8rem, 3.6vw, 2.8rem)/1 var(--f-display); text-transform: uppercase; letter-spacing: .02em;
+}
 @media (max-width: 900px) { .price-grid { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .price-rows div { flex-direction: column; gap: 2px; } }
 
