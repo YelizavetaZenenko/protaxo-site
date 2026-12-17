@@ -317,8 +317,6 @@ h1 .l3 { color: var(--signal); }
 .qr-svg .sleeve { fill: var(--ink); stroke: #000; stroke-width: 3; }
 .qr-svg .cuff { fill: none; stroke: var(--signal); stroke-width: 8; stroke-linecap: round; }
 .qr-svg .hand, .qr-svg .thumb { fill: #f4c49c; stroke: #111; stroke-width: 3.5; stroke-linejoin: round; }
-.qr-svg .nail { fill: #fbe3cf; stroke: #c78d66; stroke-width: 1.5; }
-.qr-svg .crease { fill: none; stroke: #c78d66; stroke-width: 2; stroke-linecap: round; }
 
 @media (prefers-reduced-motion: no-preference) {
   .qr-scene.in .phone { animation: q-phone .7s var(--ease-back) .1s backwards; }
@@ -335,22 +333,6 @@ h1 .l3 { color: var(--signal); }
 @keyframes q-pop { from { transform: scale(0); } }
 @keyframes q-row { from { opacity: 0; transform: translateX(10px); } }
 @media (max-width: 900px) { .qr-grid { grid-template-columns: 1fr; } }
-
-/* ---------- Документи ---------- */
-.doc-rows { counter-reset: d; border-bottom: 1px solid var(--line-dark); }
-.doc-rows li {
-  counter-increment: d;
-  display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 8px 24px;
-  padding: 20px 0; border-top: 1px solid var(--line-dark); transition: background-color .18s;
-}
-.doc-rows li::before { content: counter(d, decimal-leading-zero); font: 700 .95rem var(--f-mono); color: var(--signal); }
-.doc-rows b { font: 900 clamp(1.7rem, 3vw, 2.5rem)/1 var(--f-display); text-transform: uppercase; color: var(--white); }
-.doc-rows span { color: var(--on-dark-muted); }
-.doc-rows li:hover { background: var(--ink-2); }
-@media (max-width: 700px) {
-  .doc-rows li { grid-template-columns: 44px minmax(0, 1fr); }
-  .doc-rows span { grid-column: 2; }
-}
 
 /* ---------- Про майстерню ---------- */
 .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }

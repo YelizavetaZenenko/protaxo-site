@@ -1,5 +1,5 @@
 'use strict';
-/* ProTaxo v2 — дані цін і документів, меню, фото, копіювання адреси, поява блоків.
+/* ProTaxo v2 — дані цін, меню, фото, копіювання адреси, поява блоків.
  * Щоб змінити ціни, правте лише масив PRICES нижче. */
 
 /* ======================= ДАНІ ======================= */
@@ -35,14 +35,6 @@ const PRICES = [
 
 const PRICE_NOTE = 'Усі ціни вказано з ПДВ. Запчастини й матеріали оплачуються окремо.';
 
-const DOCS = [
-  ['Договір', 'на обслуговування, з реквізитами обох сторін'],
-  ['Рахунок на оплату', 'для безготівкового розрахунку'],
-  ['Акт виконаних робіт', 'з переліком робіт і даними авто'],
-  ['Податкова накладна', 'для платників ПДВ'],
-  ['Протокол перевірки', 'з QR-кодом для перевірки онлайн'],
-];
-
 
 /* ===================== РЕНДЕР ===================== */
 
@@ -65,7 +57,6 @@ if ($('#price-note')) $('#price-note').textContent = PRICE_NOTE;
 // перехід з головної на конкретну групу цін (prices.html#repair): блоки зʼявляються після рендеру
 if (priceList && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
-if ($('#doc-list')) $('#doc-list').innerHTML = DOCS.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
 
 // Декоративний QR-подібний візерунок для макета наклейки (це не справжній код).
 (() => {
@@ -183,7 +174,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.tile, .extras li, .price-group, .doc-rows li, .card, .qr-scene, .e-related .e-card').forEach(el => {
+  document.querySelectorAll('.tile, .extras li, .price-group, .card, .qr-scene, .e-related .e-card').forEach(el => {
     el.classList.add('reveal');
     el.style.setProperty('--d', [...el.parentElement.children].indexOf(el) * 60 + 'ms');
     io.observe(el);

@@ -4,7 +4,7 @@
   site-v2/errors.html            — список з пошуком і фільтрами
   site-v2/errors/<slug>.html     — окрема сторінка кожної помилки (для Google)
 
-Шапку й футер бере з site-v2/docs.html, тож дизайн і меню збігаються з рештою сайту.
+Шапку й футер бере з site-v2/prices.html, тож дизайн і меню збігаються з рештою сайту.
 Запускається з tools/build_site.py (локально й у GitHub Actions).
 Лише стандартна бібліотека Python.
 """
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / 'site-v2'
 BASE = 'https://yelizavetazenenko.github.io/protaxo-site/'
-STATIC_PAGES = ['', 'prices.html', 'qr.html', 'errors.html', 'shop.html', 'docs.html', 'contacts.html']
+STATIC_PAGES = ['', 'prices.html', 'qr.html', 'errors.html', 'shop.html', 'contacts.html']
 SLUG_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 
 esc = lambda s: html.escape(str(s or ''), quote=True)
@@ -40,8 +40,8 @@ def load():
 
 
 def shell():
-    """Частини сторінки до <main> і після </main> з docs.html."""
-    src = (ROOT / 'docs.html').read_text(encoding='utf-8')
+    """Частини сторінки до <main> і після </main> з prices.html."""
+    src = (ROOT / 'prices.html').read_text(encoding='utf-8')
     a = src.index('<main id="main">')
     b = src.index('</main>') + len('</main>')
     head, tail = src[:a], src[b:]
