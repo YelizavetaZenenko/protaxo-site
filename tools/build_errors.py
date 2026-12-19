@@ -13,6 +13,7 @@ import json
 import re
 import shutil
 import sys
+import textwrap
 from datetime import date
 from pathlib import Path
 
@@ -185,7 +186,7 @@ def error_page(e, data, head, tail):
 
 {CTA}'''
     url = BASE + f'errors/{e["slug"]}.html'
-    desc = (e.get('description') or e['title'])[:155]
+    desc = textwrap.shorten(e.get('description') or e['title'], 158, placeholder='…')
     jsonld = {
         '@context': 'https://schema.org',
         '@graph': [
