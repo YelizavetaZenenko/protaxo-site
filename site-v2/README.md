@@ -9,8 +9,9 @@
 - Контраст тексту не нижче 4.5:1; анімації вимикаються, якщо в системі ввімкнено «зменшити рух».
 
 Публікується на GitHub Pages: https://yelizavetazenenko.github.io/protaxo-site/ (workflow `.github/workflows/pages.yml`).
-Після купівлі домену замініть цю адресу в `canonical`, `og:url`, `og:image`, `robots.txt` і `sitemap.xml`.
-Ціни правляться в `js/main.js` (масив `PRICES`), так само як у `site/`.
+Після купівлі домену замініть цю адресу в `canonical`, `og:url`, `og:image`, `robots.txt` і `sitemap.xml`. Адреса також у `BASE` (`tools/build_errors.py`) і мікророзмітці `index.html` та `contacts.html`.
+Ціни правляться в `data/prices.json`, тексти сторінок послуг у `data/services.json`; потім запустіть `python tools/build_site.py`.
+Ціни згадано також у текстах `data/services.json`, у плитках і описі `index.html`: міняйте їх разом.
 
 Сторінки:
 - `index.html` — головна: перший екран, послуги, про майстерню
@@ -38,5 +39,5 @@
 
 ## Збірка
 
-- `tools/build_site.py` генерує помилки, магазин і `sitemap.xml`. GitHub Actions запускає його перед кожною публікацією.
+- `tools/build_site.py` вставляє ціни, генерує сторінки послуг, помилки, магазин і `sitemap.xml`. GitHub Actions запускає його перед кожною публікацією.
 - Подивитися локально: `python tools/build_site.py`, потім відкрити сайт через локальний сервер.

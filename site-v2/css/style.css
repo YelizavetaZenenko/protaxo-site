@@ -251,7 +251,7 @@ h1 .l3 { color: var(--signal); }
 .price-group { background: var(--ink); padding: clamp(20px, 2.4vw, 32px); scroll-margin-top: calc(var(--bar) + 16px); }
 .price-group:target { outline: 3px solid var(--signal); outline-offset: -3px; }
 .pg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.pg-head h3 { font-size: clamp(2rem, 3vw, 2.6rem); color: var(--white); }
+.pg-head h2 { font-size: clamp(2rem, 3vw, 2.6rem); color: var(--white); }
 .pg-head span { font: 500 .8rem var(--f-mono); color: var(--on-dark-muted); text-transform: uppercase; letter-spacing: .05em; }
 .price-rows div { display: flex; align-items: baseline; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line-dark); }
 .price-rows dt { flex: 1; color: var(--on-dark); }
@@ -260,6 +260,8 @@ h1 .l3 { color: var(--signal); }
 .consult-list li { padding: 11px 0 11px 22px; border-top: 1px dashed var(--line-dark); color: var(--on-dark); position: relative; }
 .consult-list li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 8px; height: 8px; background: var(--signal); }
 .consult { margin: 16px 0 18px; padding: 14px 16px; border-left: 4px solid var(--signal); background: rgb(255 255 255 / .04); color: var(--white); font-weight: 600; line-height: 1.45; }
+.pg-more { display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: center; margin-top: 14px; color: var(--on-dark-muted); font-size: .95rem; }
+.pg-more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 4px; }
 .note { margin-top: 20px; max-width: 70ch; color: var(--on-dark-muted); font-size: .95rem; }
 /* помітна позначка над цінами */
 .vat-badge {
@@ -481,8 +483,8 @@ body:has(.viewer[open]) { overflow: hidden; }
 @media (max-width: 520px) { .e-tools { grid-template-columns: 1fr; padding: 16px; } }
 
 /* сторінка окремої помилки */
-.crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font: 500 .85rem var(--f-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--on-paper-muted); }
-.crumbs a { color: var(--green-dark); border-bottom: 1px solid currentColor; }
+nav.crumbs { position: static; display: flex; flex-flow: row wrap; align-items: baseline; gap: 8px; margin: 0 0 18px; padding: 0; background: none; border: 0; font: 500 .85rem var(--f-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--on-paper-muted); }
+nav.crumbs a { padding: 4px 0; color: var(--green-dark); border-bottom: 1px solid currentColor; }
 .e-page .sec-head h1 { font-size: clamp(2.6rem, 6vw, 5.4rem); }
 .e-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(28px, 5vw, 64px); align-items: start; }
 .e-article h2 { margin: 30px 0 12px; font-size: clamp(1.8rem, 2.6vw, 2.3rem); }
@@ -491,6 +493,8 @@ body:has(.viewer[open]) { overflow: hidden; }
 .e-points { list-style: none; display: grid; gap: 0; max-width: 68ch; border-top: 1px solid rgb(2 27 38 / .18); }
 .e-points li { position: relative; padding: 12px 0 12px 24px; border-bottom: 1px solid rgb(2 27 38 / .18); font-size: 1.05rem; }
 .e-points li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 10px; height: 10px; background: var(--signal); box-shadow: 2px 2px 0 var(--ink); }
+.e-article p a, .extras h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 4px; }
+.s-faq h3 { margin: 20px 0 6px; font: 700 1.15rem/1.35 var(--f-body); text-transform: none; letter-spacing: 0; }
 .e-visit { margin-top: 24px; padding: 16px 18px; background: var(--ink); color: var(--white); border-left: 6px solid var(--signal); }
 .e-facts { position: sticky; top: calc(var(--bar) + 20px); display: grid; gap: 14px; padding: 22px; background: var(--white); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--signal); }
 .e-facts dl { display: grid; gap: 12px; }

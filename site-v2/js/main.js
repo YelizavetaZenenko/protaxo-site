@@ -1,61 +1,9 @@
 'use strict';
-/* ProTaxo v2 — дані цін, меню, фото, копіювання адреси, поява блоків.
- * Щоб змінити ціни, правте лише масив PRICES нижче. */
-
-/* ======================= ДАНІ ======================= */
-
-const PRICES = [
-  { id: 'calibration', title: 'Калібрування', open: true, rows: [
-    ['Аналоговий тахограф', '1 800 грн'],
-    ['Цифровий тахограф', '2 400 грн'],
-    ['Смарт-тахограф (Smart 1 / Smart 2)', '5 100 грн'],
-  ]},
-  { id: 'update', title: 'Оновлення', rows: [
-    ['Оновлення програмного забезпечення смарт-тахографа', '4 200 грн'],
-  ]},
-  { id: 'reading', title: 'Зчитування даних', rows: [
-    ['З цифрового та смарт-тахографа', '300 грн'],
-    ['З картки водія G1, G2', '100 грн'],
-  ]},
-  // Без цін: вартість залежить від авто й несправності, тож узгоджуємо телефоном.
-  { id: 'repair', title: 'Встановлення та ремонт',
-    consult: 'Для обговорення встановлення тахографа або ремонту несправності телефонуйте для запису на візит або консультації.',
-    rows: [
-    'Встановлення системи тахографа з нуля',
-    'Заміна тахографа на автомобілі',
-    'Заміна датчика руху',
-    'Заміна кабелю датчика руху',
-    'Заміна роз’єму або відновлення контактів',
-    'Ремонт електрообладнання',
-    'Діагностика системи тахографа на автомобілі',
-    'Перевірка тахографа на стенді',
-    'Повторне пломбування датчика руху',
-  ]},
-];
-
-const PRICE_NOTE = 'Усі ціни вказано з ПДВ. Запчастини й матеріали оплачуються окремо.';
-
-
-/* ===================== РЕНДЕР ===================== */
+/* ProTaxo v2 — меню, фото, копіювання адреси, поява блоків.
+ * Ціни лежать у data/prices.json, у сторінку їх вставляє tools/build_site.py. */
 
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 document.documentElement.classList.add('js');
-
-const posLabel = n => n + (n === 1 ? ' позиція' : n < 5 ? ' позиції' : ' позицій');
-const priceList = $('#price-list');
-if (priceList) priceList.innerHTML = PRICES.map(g => `
-  <article class="price-group" id="${g.id}">
-    <div class="pg-head"><h3>${esc(g.title)}</h3><span>${posLabel(g.rows.length)}</span></div>
-    ${g.consult ? `
-    <ul class="consult-list">${g.rows.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
-    <p class="consult">${esc(g.consult)}</p>
-    <a class="btn btn-signal" href="tel:+380962322363"><svg class="ico" aria-hidden="true"><use href="#i-call"/></svg>+38 096 232 23 63</a>` : `
-    <dl class="price-rows">${g.rows.map(([n, p]) => `<div><dt>${esc(n)}</dt>${p ? `<dd>${esc(p)}</dd>` : ''}</div>`).join('')}</dl>`}
-  </article>`).join('');
-if ($('#price-note')) $('#price-note').textContent = PRICE_NOTE;
-// перехід з головної на конкретну групу цін (prices.html#repair): блоки зʼявляються після рендеру
-if (priceList && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
 
 // Декоративний QR-подібний візерунок для макета наклейки (це не справжній код).
