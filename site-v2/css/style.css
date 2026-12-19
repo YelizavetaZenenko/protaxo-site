@@ -99,15 +99,16 @@ nav a[aria-current]::before { content: ""; position: absolute; left: 0; right: 0
   nav a { padding: 14px 0; border-bottom: 1px solid var(--line-dark); }
   nav a[aria-current]::before { display: none; }
 }
+@media (max-width: 540px) {
+  /* на вузькому екрані кнопка дзвінка лише з іконкою; номер лишається для читачів екрана */
+  .bar-call { width: 48px; padding: 0; justify-content: center; }
+  .bar-call span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 @media (max-width: 420px) {
   .bar { gap: 10px; }
   .logo { font-size: 1.45rem; gap: 8px; }
   .logo .wordmark { font-size: 1.1rem; }
-  /* на вузькому екрані кнопка дзвінка лише з іконкою; номер лишається для читачів екрана */
-  .bar-call { width: 48px; padding: 0; justify-content: center; }
-  .bar-call span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .logo-mark { width: 34px; height: 34px; }
-  .bar-call { padding-inline: .8em; font-size: .92rem; }
 }
 
 /* ---------- Hero ---------- */
@@ -163,11 +164,10 @@ h1 .l3 { color: var(--signal); }
 .ribbon { display: block; background: var(--signal); color: var(--ink); margin-top: clamp(40px, 5vw, 64px); }
 .ribbon .wrap { display: flex; align-items: center; gap: 18px; min-height: 76px; padding-block: 10px; }
 .ribbon b { font: 900 clamp(1.7rem, 3.4vw, 2.6rem)/1 var(--f-display); text-transform: uppercase; }
-.ribbon-sub { font-weight: 600; }
 .van { width: 64px; flex: none; }
 .ribbon .arrow { margin-left: auto; width: 34px; height: 34px; transition: transform .2s var(--ease-out); }
 .ribbon:hover .arrow { transform: translateX(6px); }
-@media (max-width: 600px) { .ribbon-sub { display: none; } .van { width: 48px; } }
+@media (max-width: 600px) { .van { width: 48px; } }
 
 /* ---------- Секції ---------- */
 .section { padding-block: clamp(64px, 9vw, 128px); }
@@ -308,7 +308,7 @@ h1 .l3 { color: var(--signal); }
 .qr-svg .ph-body { fill: var(--ink); stroke: #000; stroke-width: 3; }
 .qr-svg .ph-screen { fill: #fff; }
 .qr-svg .ph-cam { fill: #2c4652; }
-.qr-svg .t-ph { fill: #fff; font-size: 10px; font-weight: 700; letter-spacing: .03em; }
+.qr-svg .t-ph { fill: #fff; font-size: 9px; font-weight: 700; letter-spacing: .03em; }
 .qr-svg .t-ph-b { fill: #c8f5c4; }
 .qr-svg .ok-check { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .qr-svg .t-valid { fill: var(--ink); font: 900 15px var(--f-display); letter-spacing: .03em; }
