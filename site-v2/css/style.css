@@ -132,32 +132,47 @@ h1 .l3 { color: var(--signal); }
 .hero .actions { margin-top: 30px; }
 
 .panel {
-  display: grid; grid-template-columns: minmax(max-content, 1.25fr) repeat(3, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: clamp(48px, 7vw, 96px);
   border: 1px solid var(--line-dark); background: rgb(2 27 38 / .78); backdrop-filter: blur(6px);
 }
-.panel > div { padding: 18px 20px 20px; }
+.panel > div { padding: 22px 16px 24px 18px; }
 .panel > div + div { border-left: 1px solid var(--line-dark); }
-.panel dt { font: 500 .78rem var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--signal); margin-bottom: 6px; }
-.panel dd { font-weight: 600; font-size: 1rem; line-height: 1.35; }
-.panel dd.one-line { white-space: nowrap; }
+.panel dt { white-space: nowrap; font: 900 clamp(1rem, 1.88vw, 1.85rem)/1 var(--f-display); text-transform: uppercase; color: var(--white); margin-bottom: 8px; }
+.panel dt .ico { display: block; width: 40px; height: 40px; margin-bottom: 16px; color: var(--signal); }
+.panel dd { white-space: nowrap; font-size: clamp(.82rem, 1.05vw, .97rem); line-height: 1.4; color: var(--on-dark); }
 
+/* підписи мають уміщатися в один рядок, тому на вужчих екранах колонок менше */
+@media (max-width: 1240px) {
+  .panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel dt { font-size: clamp(1.1rem, 3.4vw, 1.95rem); }
+  .panel > div:nth-child(3) { border-left: 0; }
+  .panel > div:nth-child(n+3) { border-top: 1px solid var(--line-dark); }
+  .panel dd { font-size: clamp(.84rem, 2.1vw, 1rem); }
+}
+@media (max-width: 640px) {
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .panel > div + div { border-left: 0; border-top: 1px solid var(--line-dark); }
+  /* на телефоні іконка ліворуч від тексту */
+  .panel > div { position: relative; padding: 18px 16px 18px 70px; }
+  .panel dt { font-size: min(1.6rem, 6.2vw); }
+  .panel dt .ico { position: absolute; left: 16px; top: 20px; width: 36px; height: 36px; margin: 0; }
+  .panel dd { font-size: clamp(.84rem, 3.8vw, 1rem); }
+}
+@media (max-width: 430px) {
+  .panel > div { padding: 18px 6px 18px 56px; }
+  .panel dt .ico { left: 12px; width: 32px; height: 32px; }
+}
+@media (max-width: 359px) { .panel dd { white-space: normal; } }
 @media (max-width: 900px) {
   .hero { padding-top: 0; }
   .hero-photo { position: relative; inset: auto; height: 46vh; min-height: 260px; }
   .hero-photo::after { background: linear-gradient(0deg, var(--ink) 0%, rgb(2 27 38 / .3) 40%, transparent 70%); }
   .hero-inner { margin-top: -64px; }
-  .panel { grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr); }
-  .panel > div:nth-child(3) { border-left: 0; }
-  .panel > div:nth-child(n+3) { border-top: 1px solid var(--line-dark); }
 }
 @media (max-width: 520px) {
   h1 { font-size: clamp(3.1rem, 17vw, 4.6rem); }
   .hero .actions .btn { flex: 1 1 100%; }
-  .panel { grid-template-columns: minmax(0, 1fr); }
-  .panel > div + div { border-left: 0; border-top: 1px solid var(--line-dark); }
-  .panel > div { padding-inline: 16px; }
-  .panel dd.one-line { font-size: min(.94rem, 4.1vw); }
 }
 
 /* стрічка «на виїзд» */
