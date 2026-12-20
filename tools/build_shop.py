@@ -1,7 +1,9 @@
 """Генерує розділ «Магазин» для site-v2 з файлу data/shop.json.
 
 Створює:
-  site-v2/shop.html           — каталог з пошуком і фільтром за категорією, кошик
+  site-v2/shop.html           — групи товарів і пошук
+  site-v2/shop/<група>.html   — товари однієї групи з пошуком і швидкими фільтрами
+  site-v2/shop/usi-tovary.html — усі товари, сюди веде пошук із головної магазину
   site-v2/shop/<slug>.html    — окрема сторінка кожного товару (для Google)
 
 Запускається з tools/build_site.py разом із розділом помилок.
@@ -23,6 +25,33 @@ AVAIL = {
     'order': ('Під замовлення', 'av-order', 'https://schema.org/PreOrder'),
     'out': ('Немає в наявності', 'av-out', 'https://schema.org/OutOfStock'),
 }
+
+
+ALL_SLUG = 'usi-tovary'
+TRANSLIT = dict(zip('абвгґдеєжзиіїйклмнопрстуфхцчшщьюя',
+                    'a b v h g d e ie zh z y i i i k l m n o p r s t u f kh ts ch sh shch  iu ia'.split(' ')))
+
+
+def cat_slug(name):
+    return re.sub(r'[^a-z0-9]+', '-', ''.join(TRANSLIT.get(c, '' if c in "’'" else c) for c in name.lower())).strip('-')
+
+
+def tags(p):
+    """Мітки для швидких фільтрів усередині групи."""
+    name, cat = p['name'], p.get('category', '')
+    if 'тахографи' in cat.lower() and not cat.startswith('Комплекти'):
+        if re.search(r'Smart|v4\.1', name):
+            return ['Smart 2']
+        return ['Цифрові' if 'ифров' in name or 'VDO' in name else 'Аналогові']
+    if cat.startswith('Датчики'):
+        for pat, tag in ((r'KITAS[ -]?4', 'KITAS 4'), (r'KITAS[ -]?2|2171', 'KITAS 2+'), (r'\bCB\b', 'CB'), (r'індук', 'Індукційні')):
+            if re.search(pat, name, re.I):
+                return [tag]
+        return ['Інші']
+    fits = next((x.partition(':')[2] for x in p.get('specs') or [] if x.startswith('Підходить до тахографа')), '')
+    if fits:
+        return [x.strip() for x in fits.split(',') if x.strip()]
+    return ['Інші'] if cat.startswith('Запчастини') else []
 
 
 def load():
@@ -50,6 +79,15 @@ def load():
             else:
                 print(f'Увага: у товару «{slug}» немає файлу {i}, фото пропущено')
         p['images'] = imgs
+    data['groups'] = []
+    for c in data['categories'] + sorted({p.get('category', '') for p in data['products']} - set(data['categories'])):
+        items = [p for p in data['products'] if p.get('category') == c]
+        if c and items:
+            slug = cat_slug(c)
+            while slug in seen or slug == ALL_SLUG:
+                slug += '-hrupa'
+            seen.add(slug)
+            data['groups'].append({'name': c, 'slug': slug, 'items': items})
     return data
 
 
@@ -79,15 +117,15 @@ def add_button(p, label='У кошик'):
     return f'<button class="btn btn-signal p-add" type="button" data-add="{esc(item)}"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>{label}</button>'
 
 
-def card(p):
+def card(p, h='h2'):
     a_label, a_cls, _ = AVAIL[p['availability']]
     fits = [x for x in p.get('specs') or [] if x.startswith('Підходить')]
     search = ' '.join([p['name'], p.get('sku', ''), p.get('brand', ''), p.get('category', ''), *fits]).lower()
     url = f'shop/{p["slug"]}.html'
-    return (f'<li class="p-card" data-cat="{esc(p.get("category"))}" data-search="{esc(search)}">'
+    return (f'<li class="p-card" data-cat="{esc(p.get("category"))}" data-tags="{esc("|".join(tags(p)))}" data-search="{esc(search)}">'
             f'<a class="p-img" href="{url}" tabindex="-1" aria-hidden="true">{img_html(p)}</a>'
             f'<div class="p-body"><span class="p-avail {a_cls}">{a_label}</span>'
-            f'<h2 class="p-name"><a href="{url}">{esc(p["name"])}</a></h2>'
+            f'<{h} class="p-name"><a href="{url}">{esc(p["name"])}</a></{h}>'
             f'{price_html(p)}{add_button(p)}</div></li>')
 
 
@@ -137,37 +175,41 @@ def shop_common(tail):
                 scripts=f'<script src="js/shop.js?v={v}" defer></script>')
 
 
-def list_page(data, head, tail):
-    prods = data['products']
-    cats = [c for c in data['categories'] if any(p.get('category') == c for p in prods)]
-    opts = '<option value="">Усі категорії</option>' + ''.join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in cats)
-    if prods:
-        tools = f'''<form class="e-tools p-tools" role="search" action="shop.html" method="get">
-      <label class="e-field e-q"><span>Пошук товару</span>
-        <input type="search" name="q" id="p-q" placeholder="Назва або артикул" autocomplete="off">
+def plural(n):
+    if n % 10 == 1 and n % 100 != 11:
+        return f'{n} товар'
+    return f'{n} товари' if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else f'{n} товарів'
+
+
+VAT = '<p class="p-vat">Ціни вказано з&nbsp;ПДВ. Наявність і строк доставки підтверджуємо телефоном.</p>'
+
+
+def groups_page(data, head, tail):
+    """Головна магазину: пошук і плитки груп."""
+    n = len(data['products'])
+    if n:
+        tiles = ''
+        for g in data['groups']:
+            want = (data.get('covers') or {}).get(g['name'])
+            cover = next((p for p in g['items'] if p['slug'] == want and p['images']), None) or next((p for p in g['items'] if p['images']), g['items'][0])
+            tiles += (f'<li><a class="g-card" href="shop/{g["slug"]}.html"><span class="g-img">{img_html(cover, eager=True).replace(esc(cover["name"]), "")}</span>'
+                      f'<span class="g-text"><b>{esc(g["name"]).replace("/", "/&#8288;")}</b><span>{plural(len(g["items"]))}</span></span></a></li>')
+        links = ''.join(f'<a href="shop/{x["slug"]}.html">{esc(x["title"])}</a>' for x in data.get('pages') or [])
+        tools = f'''<form class="e-tools g-tools" role="search" action="shop/{ALL_SLUG}.html" method="get">
+      <label class="e-field e-q"><span>Пошук у всьому магазині</span>
+        <input type="search" name="q" placeholder="Назва, модель або артикул" autocomplete="off">
       </label>
-      <label class="e-field"><span>Категорія</span>
-        <select name="c" id="p-c">{opts}</select>
-      </label>
-      <button class="btn btn-ghost-dark e-reset" type="reset">Скинути</button>
+      <button class="btn btn-signal" type="submit">Знайти</button>
     </form>
-    <p class="p-vat">Ціни вказано з&nbsp;ПДВ. Наявність і строк доставки підтверджуємо телефоном.</p>
-    <p class="e-count" id="p-count" aria-live="polite">Товарів у каталозі: {len(prods)}</p>
-    <ul class="p-list" id="p-list">
-      {''.join(card(p) for p in prods)}
-    </ul>
-    <p class="p-more"><button class="btn btn-ghost-dark" type="button" id="p-more" hidden>Показати ще</button></p>
-    <p class="e-empty" id="p-none" hidden>Нічого не знайдено. Зателефонуйте — підкажемо: <a href="tel:+380962322363">+380 96 232 23 63</a>.</p>'''
+    <ul class="g-list">{tiles}</ul>
+    <p class="p-pages"><a href="shop/{ALL_SLUG}.html">Усі товари ({n})</a>{links}</p>'''
     else:
         tools = '<p class="e-empty">Каталог наповнюється. Про наявність товарів питайте телефоном: <a href="tel:+380962322363">+380 96 232 23 63</a>.</p>'
-    links = ''.join(f'<a href="shop/{x["slug"]}.html">{esc(x["title"])}</a>' for x in data.get('pages') or [])
-    if links:
-        tools += f'<p class="p-pages">Інші розділи: {links}</p>'
     body = f'''<section id="shop" class="section paper">
   <div class="wrap">
     <div class="sec-head">
       <h1>Магазин</h1>
-      <p>Обладнання, запчастини й витратні матеріали для тахографів. Додайте товари в кошик і надішліть замовлення — ми зв'яжемося, підтвердимо наявність, ціну й спосіб отримання.</p>
+      <p>Обладнання, запчастини й витратні матеріали для тахографів. Оберіть групу або скористайтеся пошуком. Додайте товари в кошик і надішліть замовлення — ми зв'яжемося, підтвердимо наявність, ціну й спосіб отримання.</p>
     </div>
     {tools}
   </div>
@@ -177,6 +219,56 @@ def list_page(data, head, tail):
     return page(head, tail, title='Магазин: товари для тахографів — ProTaxo',
                 desc='Тахографи, датчики руху, кабелі, папір і аксесуари. Замовлення телефоном або в месенджері. ProTaxo, Луцький район.',
                 url=BASE + 'shop.html', body=body, **shop_common(tail))
+
+
+def list_page(title, slug, items, data, head, tail, by_cat=False):
+    """Сторінка групи або всіх товарів: пошук, швидкі фільтри, картки."""
+    url = BASE + f'shop/{slug}.html'
+    extra = chips = ''
+    if by_cat:
+        opts = '<option value="">Усі групи</option>' + ''.join(f'<option value="{esc(g["name"])}">{esc(g["name"])}</option>' for g in data['groups'])
+        extra = f'<label class="e-field"><span>Група</span><select name="c" id="p-c">{opts}</select></label>'
+    else:
+        count = {}
+        for p in items:
+            for t in tags(p):
+                count[t] = count.get(t, 0) + 1
+        if len(count) > 1:
+            order = sorted(count, key=lambda t: (t == 'Інші', t == 'Універсальні', -count[t]))
+            chips = ('<div class="p-chips" id="p-chips" role="group" aria-label="Швидкий фільтр"><button type="button" data-tag="" aria-pressed="true">Усі</button>'
+                     + ''.join(f'<button type="button" data-tag="{esc(t)}" aria-pressed="false">{esc(t)} <span>{count[t]}</span></button>' for t in order) + '</div>')
+    nav = ''.join(f'<a href="shop/{g["slug"]}.html"{" aria-current=" + chr(34) + "page" + chr(34) if g["slug"] == slug else ""}>{esc(g["name"])}</a>' for g in data['groups'])
+    body = f'''<section class="section paper p-page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="shop.html">Магазин</a><span aria-hidden="true">/</span><span>{esc(title)}</span></nav>
+    <div class="sec-head g-head">
+      <h1>{esc(title)}</h1>
+    </div>
+    <form class="e-tools p-tools{"" if by_cat else " p-tools-2"}" role="search" method="get">
+      <label class="e-field e-q"><span>{"Пошук товару" if by_cat else "Пошук у цій групі"}</span>
+        <input type="search" name="q" id="p-q" placeholder="Назва, модель або артикул" autocomplete="off">
+      </label>
+      {extra}
+      <button class="btn btn-ghost-dark e-reset" type="reset">Скинути</button>
+    </form>
+    {chips}
+    {VAT}
+    <p class="e-count" id="p-count" aria-live="polite">Товарів: {len(items)}</p>
+    <ul class="p-list" id="p-list">
+      {''.join(card(p) for p in items)}
+    </ul>
+    <p class="p-more"><button class="btn btn-ghost-dark" type="button" id="p-more" hidden>Показати ще</button></p>
+    <p class="e-empty" id="p-none" hidden>Нічого не знайдено. Зателефонуйте — підкажемо: <a href="tel:+380962322363">+380 96 232 23 63</a>.</p>
+    <nav class="g-nav" aria-label="Групи товарів"><h2>Інші групи</h2>{nav}</nav>
+  </div>
+</section>
+
+{CTA}'''
+    jsonld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Магазин', 'item': BASE + 'shop.html'},
+        {'@type': 'ListItem', 'position': 2, 'name': title, 'item': url}]}
+    return page(head, tail, title=f'{title}: купити, ціни — ProTaxo', desc=f'{title}: {plural(len(items))} у магазині ProTaxo, с. Крупа (Луцьк). Замовлення телефоном або в месенджері. +380 96 232 23 63.',
+                url=url, body=body, prefix='../', jsonld=jsonld, **shop_common(tail))
 
 
 def paras_html(text):
@@ -247,11 +339,15 @@ def product_page(p, data, head, tail):
         gallery = f'<div class="p-gallery"><div class="p-stage">{PLACEHOLDER}</div></div>'
     sku = f'<p class="p-sku">Артикул: <span class="mono">{esc(p["sku"])}</span></p>' if p.get('sku') else ''
     specs = specs_html(p.get('specs') or [])
-    related = [r for r in data['products'] if r['slug'] != p['slug'] and r.get('category') == p.get('category')][:4]
-    rel = ('<aside class="e-related"><h2>Інші товари категорії</h2><ul class="p-list">' + ''.join(card(r) for r in related) + '</ul></aside>') if related else ''
+    group = next((g for g in data['groups'] if g['name'] == p.get('category')), None)
+    mine = set(tags(p))
+    related = sorted((r for r in (group['items'] if group else []) if r['slug'] != p['slug']), key=lambda r: not mine & set(tags(r)))[:4]
+    group_link = f'<a href="shop/{group["slug"]}.html">{esc(group["name"])}</a>' if group else ''
+    rel = ('<aside class="e-related"><h2>Схожі товари</h2><ul class="p-list">' + ''.join(card(r, 'h3') for r in related) + '</ul>'
+           f'<p class="p-pages"><a href="shop/{group["slug"]}.html">Уся група: {esc(group["name"])}</a></p></aside>') if related else ''
     body = f'''<section class="section paper p-page">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="shop.html">Магазин</a><span aria-hidden="true">/</span><span>{esc(p.get("category", ""))}</span></nav>
+    <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="shop.html">Магазин</a><span aria-hidden="true">/</span>{group_link}</nav>
     <div class="p-top">
       {gallery}
       <div class="p-info">
@@ -284,7 +380,8 @@ def product_page(p, data, head, tail):
     product = {k: v for k, v in product.items() if v}
     jsonld = {'@context': 'https://schema.org', '@graph': [product, {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Магазин', 'item': BASE + 'shop.html'},
-        {'@type': 'ListItem', 'position': 2, 'name': p['name'], 'item': url}]}]}
+        *([{'@type': 'ListItem', 'position': 2, 'name': group['name'], 'item': BASE + f'shop/{group["slug"]}.html'}] if group else []),
+        {'@type': 'ListItem', 'position': 3 if group else 2, 'name': p['name'], 'item': url}]}]}
     title = f'{p["name"]}' + (f' — {money(p["price"])}' if p['price'] else '') + ' | ProTaxo'
     return page(head, tail, title=title, desc=desc, url=url, body=body, prefix='../', jsonld=jsonld,
                 og_image=images[0] if images else None, **shop_common(tail))
@@ -293,13 +390,19 @@ def product_page(p, data, head, tail):
 def build():
     data = load()
     head, tail = shell()
-    (ROOT / 'shop.html').write_text(list_page(data, head, tail), encoding='utf-8', newline='\n')
+    (ROOT / 'shop.html').write_text(groups_page(data, head, tail), encoding='utf-8', newline='\n')
     out = ROOT / 'shop'
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir()
+    urls = []
+    if data['products']:
+        lists = [(g['name'], g['slug'], g['items'], False) for g in data['groups']] + [('Усі товари', ALL_SLUG, data['products'], True)]
+        for title, slug, items, by_cat in lists:
+            (out / f'{slug}.html').write_text(list_page(title, slug, items, data, head, tail, by_cat), encoding='utf-8', newline='\n')
+            urls.append((BASE + f'shop/{slug}.html', str(date.today())))
     for p in data['products']:
         (out / f'{p["slug"]}.html').write_text(product_page(p, data, head, tail), encoding='utf-8', newline='\n')
     for x in data.get('pages') or []:
         (out / f'{x["slug"]}.html').write_text(section_page(x, head, tail), encoding='utf-8', newline='\n')
     print(f'Згенеровано: shop.html, {len(data["products"])} сторінок товарів')
-    return [(BASE + f'shop/{p["slug"]}.html', p.get('updated') or str(date.today())) for p in data['products']]
+    return urls + [(BASE + f'shop/{p["slug"]}.html', p.get('updated') or str(date.today())) for p in data['products']]

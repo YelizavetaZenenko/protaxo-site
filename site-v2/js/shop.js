@@ -11,19 +11,20 @@
   /* ---------- каталог: пошук і фільтр ---------- */
   const list = $('#p-list'), q = $('#p-q');
   if (list && q) {
-    const c = $('#p-c'), count = $('#p-count'), none = $('#p-none');
+    const c = $('#p-c') || { value: '' }, chips = [...document.querySelectorAll('#p-chips button')], count = $('#p-count'), none = $('#p-none');
     const cards = [...list.children], more = $('#p-more'), STEP = 48;
-    let limit = STEP;
+    let limit = STEP, tag = '';
     const norm = s => s.toLowerCase().replace(/[’'`ʼ]/g, '').replace(/\s+/g, ' ').trim();
     const texts = cards.map(li => norm(li.dataset.search));
     const params = new URLSearchParams(location.search);
     q.value = params.get('q') || '';
     c.value = params.get('c') || '';
+    if (chips.some(b => b.dataset.tag === params.get('t'))) tag = params.get('t');
     const apply = () => {
       const words = norm(q.value).split(' ').filter(Boolean);
       let shown = 0;
       cards.forEach((li, i) => {
-        const ok = (!c.value || li.dataset.cat === c.value) && words.every(w => texts[i].includes(w));
+        const ok = (!c.value || li.dataset.cat === c.value) && (!tag || li.dataset.tags.split('|').includes(tag)) && words.every(w => texts[i].includes(w));
         if (ok) shown++;
         li.hidden = !ok || shown > limit;
       });
@@ -31,16 +32,19 @@
         more.hidden = shown <= limit;
         more.textContent = `Показати ще ${Math.min(STEP, shown - limit)}`;
       }
-      count.textContent = words.length || c.value ? `Знайдено товарів: ${shown}` : `Товарів у каталозі: ${cards.length}`;
+      count.textContent = words.length || c.value || tag ? `Знайдено товарів: ${shown}` : `Товарів: ${cards.length}`;
       none.hidden = shown > 0;
+      chips.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tag === tag)));
       const p = new URLSearchParams();
       if (q.value.trim()) p.set('q', q.value.trim());
       if (c.value) p.set('c', c.value);
+      if (tag) p.set('t', tag);
       history.replaceState(null, '', p.toString() ? '?' + p : location.pathname);
     };
     const restart = () => { limit = STEP; apply(); };
     q.addEventListener('input', restart);
-    c.addEventListener('change', restart);
+    c.addEventListener?.('change', restart);
+    chips.forEach(b => b.addEventListener('click', () => { tag = b.dataset.tag; restart(); }));
     more?.addEventListener('click', () => {
       const from = limit;
       limit += STEP;
@@ -48,7 +52,7 @@
       cards.filter(li => !li.hidden)[from]?.querySelector('.p-name a').focus({ preventScroll: true });
     });
     q.form.addEventListener('submit', e => { e.preventDefault(); restart(); });
-    q.form.addEventListener('reset', () => setTimeout(restart));
+    q.form.addEventListener('reset', () => { tag = ''; setTimeout(restart); });
     apply();
   }
 
