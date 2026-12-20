@@ -12,19 +12,25 @@
   const list = $('#p-list'), q = $('#p-q');
   if (list && q) {
     const c = $('#p-c'), count = $('#p-count'), none = $('#p-none');
-    const cards = [...list.children];
+    const cards = [...list.children], more = $('#p-more'), STEP = 48;
+    let limit = STEP;
     const norm = s => s.toLowerCase().replace(/[’'`ʼ]/g, '').replace(/\s+/g, ' ').trim();
+    const texts = cards.map(li => norm(li.dataset.search));
     const params = new URLSearchParams(location.search);
     q.value = params.get('q') || '';
     c.value = params.get('c') || '';
     const apply = () => {
       const words = norm(q.value).split(' ').filter(Boolean);
       let shown = 0;
-      cards.forEach(li => {
-        const ok = (!c.value || li.dataset.cat === c.value) && words.every(w => norm(li.dataset.search).includes(w));
-        li.hidden = !ok;
+      cards.forEach((li, i) => {
+        const ok = (!c.value || li.dataset.cat === c.value) && words.every(w => texts[i].includes(w));
         if (ok) shown++;
+        li.hidden = !ok || shown > limit;
       });
+      if (more) {
+        more.hidden = shown <= limit;
+        more.textContent = `Показати ще ${Math.min(STEP, shown - limit)}`;
+      }
       count.textContent = words.length || c.value ? `Знайдено товарів: ${shown}` : `Товарів у каталозі: ${cards.length}`;
       none.hidden = shown > 0;
       const p = new URLSearchParams();
@@ -32,10 +38,17 @@
       if (c.value) p.set('c', c.value);
       history.replaceState(null, '', p.toString() ? '?' + p : location.pathname);
     };
-    q.addEventListener('input', apply);
-    c.addEventListener('change', apply);
-    q.form.addEventListener('submit', e => { e.preventDefault(); apply(); });
-    q.form.addEventListener('reset', () => setTimeout(apply));
+    const restart = () => { limit = STEP; apply(); };
+    q.addEventListener('input', restart);
+    c.addEventListener('change', restart);
+    more?.addEventListener('click', () => {
+      const from = limit;
+      limit += STEP;
+      apply();
+      cards.filter(li => !li.hidden)[from]?.querySelector('.p-name a').focus({ preventScroll: true });
+    });
+    q.form.addEventListener('submit', e => { e.preventDefault(); restart(); });
+    q.form.addEventListener('reset', () => setTimeout(restart));
     apply();
   }
 

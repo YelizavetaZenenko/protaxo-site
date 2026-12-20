@@ -81,7 +81,8 @@ def add_button(p, label='У кошик'):
 
 def card(p):
     a_label, a_cls, _ = AVAIL[p['availability']]
-    search = ' '.join([p['name'], p.get('sku', ''), p.get('category', ''), p.get('description', '')]).lower()
+    fits = [x for x in p.get('specs') or [] if x.startswith('Підходить')]
+    search = ' '.join([p['name'], p.get('sku', ''), p.get('brand', ''), p.get('category', ''), *fits]).lower()
     url = f'shop/{p["slug"]}.html'
     return (f'<li class="p-card" data-cat="{esc(p.get("category"))}" data-search="{esc(search)}">'
             f'<a class="p-img" href="{url}" tabindex="-1" aria-hidden="true">{img_html(p)}</a>'
@@ -150,13 +151,18 @@ def list_page(data, head, tail):
       </label>
       <button class="btn btn-ghost-dark e-reset" type="reset">Скинути</button>
     </form>
+    <p class="p-vat">Ціни вказано з&nbsp;ПДВ. Наявність і строк доставки підтверджуємо телефоном.</p>
     <p class="e-count" id="p-count" aria-live="polite">Товарів у каталозі: {len(prods)}</p>
     <ul class="p-list" id="p-list">
       {''.join(card(p) for p in prods)}
     </ul>
+    <p class="p-more"><button class="btn btn-ghost-dark" type="button" id="p-more" hidden>Показати ще</button></p>
     <p class="e-empty" id="p-none" hidden>Нічого не знайдено. Зателефонуйте — підкажемо: <a href="tel:+380962322363">+380 96 232 23 63</a>.</p>'''
     else:
         tools = '<p class="e-empty">Каталог наповнюється. Про наявність товарів питайте телефоном: <a href="tel:+380962322363">+380 96 232 23 63</a>.</p>'
+    links = ''.join(f'<a href="shop/{x["slug"]}.html">{esc(x["title"])}</a>' for x in data.get('pages') or [])
+    if links:
+        tools += f'<p class="p-pages">Інші розділи: {links}</p>'
     body = f'''<section id="shop" class="section paper">
   <div class="wrap">
     <div class="sec-head">
@@ -171,6 +177,18 @@ def list_page(data, head, tail):
     return page(head, tail, title='Магазин: товари для тахографів — ProTaxo',
                 desc='Тахографи, датчики руху, кабелі, папір і аксесуари. Замовлення телефоном або в месенджері. ProTaxo, Луцький район.',
                 url=BASE + 'shop.html', body=body, **shop_common(tail))
+
+
+def paras_html(text):
+    """Абзаци розділені порожнім рядком; блок із рядків «• …» стає списком."""
+    out = ''
+    for block in re.split(r'\n\s*\n', text or ''):
+        lines = [x.strip() for x in block.split('\n') if x.strip()]
+        if lines and all(x.startswith('•') for x in lines):
+            out += '<ul class="e-points">' + ''.join(f'<li>{esc(x[1:].strip())}</li>' for x in lines) + '</ul>'
+        elif lines:
+            out += f'<p>{esc(" ".join(lines))}</p>'
+    return out
 
 
 def specs_html(lines):
@@ -189,10 +207,33 @@ def specs_html(lines):
     return out
 
 
+def condition(p):
+    state = ' '.join(x for x in p.get('specs') or [] if x.startswith('Стан')).lower()
+    return 'UsedCondition' if 'вжив' in state else 'RefurbishedCondition' if 'реставр' in state else 'NewCondition'
+
+
+def section_page(x, head, tail):
+    """Окремий розділ магазину без товарів: заголовок і текст."""
+    url = BASE + f'shop/{x["slug"]}.html'
+    body = f'''<section class="section paper">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="shop.html">Магазин</a><span aria-hidden="true">/</span><span>{esc(x["title"])}</span></nav>
+    <div class="sec-head">
+      <h1>{esc(x["title"])}</h1>
+    </div>
+    <p class="e-empty">{esc(x["text"])} <a href="tel:+380962322363">+380 96 232 23 63</a>.</p>
+  </div>
+</section>
+
+{CTA}'''
+    return page(head, tail, title=f'{x["title"]} — ProTaxo', desc=f'{x["title"]}: {x["text"]} +380 96 232 23 63.', url=url, body=body,
+                prefix='../', **shop_common(tail))
+
+
 def product_page(p, data, head, tail):
     a_label, a_cls, a_schema = AVAIL[p['availability']]
     url = BASE + f'shop/{p["slug"]}.html'
-    paras = ''.join(f'<p>{esc(x)}</p>' for x in re.split(r'\n\s*\n', p.get('description', '')) if x.strip())
+    paras = paras_html(p.get('description', ''))
     if p['images']:
         main = f'<img class="p-main" id="p-main" src="{esc(p["images"][0])}" alt="{esc(p["name"])}" width="600" height="600">'
         thumbs = ''
@@ -231,13 +272,14 @@ def product_page(p, data, head, tail):
 </section>
 
 {CTA}'''
-    desc = (p.get('description') or p['name']).replace('\n', ' ')[:155]
+    desc = re.sub(r'\s+', ' ', (p.get('description') or p['name']).replace('•', ''))[:155].strip()
     images = [BASE + i for i in p['images']]
     product = {'@type': 'Product', 'name': p['name'], 'description': desc, 'url': url,
                'brand': {'@type': 'Brand', 'name': p['brand']} if p.get('brand') else None,
                'sku': p.get('sku') or None, 'image': images or None, 'category': p.get('category') or None}
     if p['price']:
         product['offers'] = {'@type': 'Offer', 'price': str(p['price']), 'priceCurrency': 'UAH', 'availability': a_schema,
+                             'itemCondition': 'https://schema.org/' + condition(p),
                              'url': url, 'seller': {'@type': 'Organization', 'name': 'ProTaxo'}}
     product = {k: v for k, v in product.items() if v}
     jsonld = {'@context': 'https://schema.org', '@graph': [product, {'@type': 'BreadcrumbList', 'itemListElement': [
@@ -257,5 +299,7 @@ def build():
     out.mkdir()
     for p in data['products']:
         (out / f'{p["slug"]}.html').write_text(product_page(p, data, head, tail), encoding='utf-8', newline='\n')
+    for x in data.get('pages') or []:
+        (out / f'{x["slug"]}.html').write_text(section_page(x, head, tail), encoding='utf-8', newline='\n')
     print(f'Згенеровано: shop.html, {len(data["products"])} сторінок товарів')
     return [(BASE + f'shop/{p["slug"]}.html', p.get('updated') or str(date.today())) for p in data['products']]

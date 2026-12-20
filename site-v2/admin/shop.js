@@ -135,7 +135,7 @@ function render() {
   rows.forEach(p => {
     const tr = tb.insertRow();
     const ph = tr.insertCell();
-    if (p.images?.[0]) ph.append(el('img', { className: 'a-thumb', src: '../' + p.images[0], alt: '' }));
+    if (p.images?.[0]) ph.append(el('img', { className: 'a-thumb', loading: 'lazy', src: '../' + p.images[0], alt: '' }));
     else ph.textContent = '—';
     [p.name, p.category, p.price ? money(p.price) : 'уточнюйте', AVAIL[p.availability] || ''].forEach(t => { tr.insertCell().textContent = t; });
     const box = el('div', { className: 'a-acts' }); tr.insertCell().append(box);
