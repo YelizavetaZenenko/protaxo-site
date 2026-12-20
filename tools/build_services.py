@@ -74,7 +74,7 @@ def service_page(s, services, group, head, tail):
   <div class="wrap">
     <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="index.html">Головна</a><span aria-hidden="true">/</span><span>{esc(s["name"])}</span></nav>
     <div class="sec-head">
-      <h1>{esc(s["name"])} біля Луцька</h1>
+      <h1>{esc(s["name"])}, с.&nbsp;Крупа&nbsp;(Луцьк)</h1>
     </div>
     <div class="e-grid s-grid">
       <article class="e-article">
@@ -83,16 +83,13 @@ def service_page(s, services, group, head, tail):
         <h2>Часті запитання</h2>
         <div class="s-faq">{faq}</div>
         <h2>Де ми працюємо</h2>
-        <p>Майстерня: с. Крупа, вул. Дубнівська, 10, Луцький район. Працюємо Пн–Пт 08:00–19:00. Виїжджаємо й до клієнта: зателефонуйте, і майстер підкаже, які роботи можна виконати на місці. <a href="contacts.html">Карта й маршрут</a>.</p>
+        <p>Майстерня: с. Крупа, вул. Дубнівська, 10, Луцький район. Працюємо Пн–Сб 08:00–19:00. Виїжджаємо й до клієнта: зателефонуйте, і майстер підкаже, які роботи можна виконати на місці. <a href="contacts.html">Карта й маршрут</a>.</p>
       </article>
       <aside class="e-facts">
         <dl>
           {facts}
-          <div><dt>Ціни</dt><dd>Усі з&nbsp;ПДВ</dd></div>
         </dl>
         {CALL}
-        <a class="e-back" href="prices.html">Усі ціни</a>
-        <a class="e-back" href="errors.html">Помилки тахографів</a>
       </aside>
     </div>
     <aside class="e-related"><h2>Інші послуги</h2><ul class="e-list">{others}</ul></aside>

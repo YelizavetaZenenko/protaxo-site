@@ -142,3 +142,6 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
     io.observe(el);
   });
 }
+
+/* рік у рядку про авторські права */
+document.querySelectorAll("[data-year]").forEach(el => { el.textContent = Math.max(2026, new Date().getFullYear()); });
