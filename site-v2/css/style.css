@@ -363,6 +363,8 @@ h1 .l3 { color: var(--signal); }
 .a-services h4 { margin: 0 0 12px; font: 900 clamp(1.5rem, 2vw, 1.9rem)/1 var(--f-display); text-transform: uppercase; }
 .a-services ul { margin-bottom: 12px; }
 .a-services ul li { position: relative; padding: 6px 0 6px 20px; line-height: 1.45; }
+.a-services ul li a { color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; }
+.a-services ul li a:hover { color: var(--on-paper); }
 .a-services ul li::before { content: ""; position: absolute; left: 0; top: 1em; width: 8px; height: 8px; background: var(--signal); }
 .a-link { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--green-dark); }
 .a-link .ico { width: 20px; height: 20px; transition: transform .2s var(--ease-out); }
