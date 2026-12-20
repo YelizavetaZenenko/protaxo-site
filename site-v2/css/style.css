@@ -99,7 +99,7 @@ nav a[aria-current]::before { content: ""; position: absolute; left: 0; right: 0
   nav a { padding: 14px 0; border-bottom: 1px solid var(--line-dark); }
   nav a[aria-current]::before { display: none; }
 }
-@media (max-width: 540px) {
+@media (max-width: 640px) {
   /* на вузькому екрані кнопка дзвінка лише з іконкою; номер лишається для читачів екрана */
   .bar-call { width: 48px; padding: 0; justify-content: center; }
   .bar-call span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -285,7 +285,6 @@ h1 .l3 { color: var(--signal); }
   font: 900 clamp(1.8rem, 3.6vw, 2.8rem)/1 var(--f-display); text-transform: uppercase; letter-spacing: .02em;
 }
 @media (max-width: 900px) { .price-grid { grid-template-columns: 1fr; } }
-@media (max-width: 420px) { .price-rows div { flex-direction: column; gap: 2px; } }
 
 /* ---------- QR ---------- */
 .qr-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
@@ -637,3 +636,54 @@ nav.crumbs a { padding: 4px 0; color: var(--green-dark); border-bottom: 1px soli
 .qr-how li { counter-increment: qs; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: baseline; }
 .qr-how li::before { content: counter(qs); display: grid; place-items: center; width: 30px; height: 30px; background: var(--signal); color: var(--ink); font: 700 .95rem var(--f-mono); }
 .qr-how b { color: var(--signal); }
+
+/* ---------- Телефон ---------- */
+.m-bar { display: none; }
+/* меню не вилазить за екран, коли телефон лежить горизонтально */
+@media (max-width: 1200px) { #navigation { max-height: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; } }
+@media (max-width: 900px) {
+  /* ціна й кнопка дзвінка одразу під заголовком послуги */
+  .s-grid .e-facts { order: -1; }
+}
+@media (max-width: 640px) {
+  :root { --bar: 64px; }
+  body { font-size: 16px; padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .section { padding-block: 44px; }
+  /* дзвінок перейшов у нижню панель, під великий палець */
+  .js .bar-call { display: none; }
+  .menu-button { margin-left: auto; }
+  nav#navigation a { display: flex; align-items: center; min-height: 52px; }
+  .m-bar {
+    position: fixed; z-index: 35; inset: auto 0 0; display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px;
+    padding: 10px 4% calc(10px + env(safe-area-inset-bottom)); background: var(--ink); border-top: 1px solid var(--line-dark);
+    transition: transform .2s var(--ease-out), visibility .2s;
+  }
+  .m-bar .btn { min-height: 50px; padding-inline: 10px; }
+  .m-bar.off { transform: translateY(100%); visibility: hidden; }
+  .cart-btn { bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+  .hero-photo { height: clamp(170px, 32svh, 270px); min-height: 0; }
+  .hero-inner { margin-top: -40px; }
+  .hero .actions { margin-top: 22px; }
+  .panel { margin-top: 36px; }
+
+  .pg-head span { display: none; }
+  .pg-more { flex-direction: column; align-items: flex-start; gap: 0; }
+  .price-group .btn, .cta-band .actions, .cta-band .btn { width: 100%; }
+  .e-tools { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+  .e-tools .e-q, .e-tools .e-reset { grid-column: 1 / -1; }
+  .s-grid .e-facts dl { gap: 0; }
+  .s-grid .e-facts dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 9px 0; border-bottom: 1px solid rgb(2 27 38 / .14); }
+  .s-grid .e-facts dt { font: 500 .95rem/1.35 var(--f-body); text-transform: none; letter-spacing: 0; color: var(--on-paper-muted); }
+  .s-grid .e-facts dd { text-align: right; }
+  .s-grid .e-back { display: none; }
+
+  /* зони натискання від 44px і підписи не дрібніші за 13px */
+  .logo, .phone-link { min-height: 44px; }
+  .phone-link { padding-block: 10px; }
+  .extras h3 a { display: inline-block; padding-block: 8px; }
+  nav.crumbs a { padding-block: 10px 4px; margin-top: -10px; }
+  .facts-list dt, .e-field > span, .e-facts dt, .e-code { font-size: .82rem; }
+}
+@media (max-width: 359px) { .m-bar .btn { font-size: .88rem; padding-inline: 4px; } }
+@media (prefers-reduced-motion: reduce) { .m-bar { transition: none; } }

@@ -21,8 +21,13 @@ def read(name):
     return json.loads((ROOT / 'data' / name).read_text(encoding='utf-8'))
 
 
+def nb(s):
+    """Нерозривні пробіли в цінах: «2 400 грн» не ламається між рядками."""
+    return re.sub(r'(?<=\d) (?=\d{3}\b|грн)', '\u00a0', esc(s))
+
+
 def rows_html(rows):
-    return ''.join(f'<div><dt>{esc(n)}</dt><dd>{esc(p)}</dd></div>' for n, p in rows)
+    return ''.join(f'<div><dt>{esc(n)}</dt><dd>{nb(p)}</dd></div>' for n, p in rows)
 
 
 def count(n):
@@ -58,7 +63,7 @@ def fill_prices(prices, services):
 def service_page(s, services, group, head, tail):
     url = f'{BASE}services/{s["slug"]}.html'
     sections = ''.join(f'<h2>{esc(x["h"])}</h2>{ul(x["items"])}' for x in s['sections'])
-    faq = ''.join(f'<h3>{esc(q)}</h3><p>{esc(a)}</p>' for q, a in s['faq'])
+    faq = ''.join(f'<h3>{esc(q)}</h3><p>{nb(a)}</p>' for q, a in s['faq'])
     priced = not group.get('consult')
     facts = rows_html(group['rows']) if priced else '<div><dt>Ціна</dt><dd>Після консультації, залежить від авто</dd></div>'
     others = ''.join(
@@ -71,9 +76,9 @@ def service_page(s, services, group, head, tail):
     <div class="sec-head">
       <h1>{esc(s["name"])} біля Луцька</h1>
     </div>
-    <div class="e-grid">
+    <div class="e-grid s-grid">
       <article class="e-article">
-        <p>{esc(s["intro"])}</p>
+        <p>{nb(s["intro"])}</p>
         {sections}
         <h2>Часті запитання</h2>
         <div class="s-faq">{faq}</div>
@@ -83,7 +88,7 @@ def service_page(s, services, group, head, tail):
       <aside class="e-facts">
         <dl>
           {facts}
-          <div><dt>Оплата</dt><dd>Готівка, картка, безготівка з ПДВ</dd></div>
+          <div><dt>Оплата</dt><dd>Готівка, картка, безготівка з&nbsp;ПДВ</dd></div>
         </dl>
         {CALL}
         <a class="e-back" href="prices.html">Усі ціни</a>

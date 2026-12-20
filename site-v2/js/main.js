@@ -116,6 +116,20 @@ copyBtn?.addEventListener('click', async () => {
   apply();
 })();
 
+/* ========== Нижня панель на телефоні ========== */
+// Ховаємо її, поки на екрані вже є такі самі великі кнопки.
+(() => {
+  const bar = $('.m-bar');
+  const own = document.querySelectorAll('.hero .actions, .cta-band .actions, .contacts .actions');
+  if (!bar || !own.length || !('IntersectionObserver' in window)) return;
+  const seen = new Set();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    bar.classList.toggle('off', seen.size > 0);
+  }, { threshold: .5 });
+  own.forEach(a => io.observe(a));
+})();
+
 /* ========== Поява блоків з кроком (лише без reduced-motion) ========== */
 
 if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {

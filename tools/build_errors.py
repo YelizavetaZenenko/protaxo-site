@@ -114,13 +114,13 @@ def list_page(data, head, tail):
 
     <form class="e-tools" role="search" action="errors.html" method="get">
       <label class="e-field e-q"><span>Код або назва</span>
-        <input type="search" name="q" id="e-q" placeholder="Наприклад: живлення, датчик руху, картка" autocomplete="off">
+        <input type="search" name="q" id="e-q" placeholder="Наприклад: живлення" autocomplete="off">
       </label>
       <label class="e-field"><span>Виробник</span>
-        <select name="m" id="e-m">{options(used_m, 'Усі виробники')}</select>
+        <select name="m" id="e-m">{options(used_m, 'Усі')}</select>
       </label>
       <label class="e-field"><span>Категорія</span>
-        <select name="c" id="e-c">{options(used_c, 'Усі категорії')}</select>
+        <select name="c" id="e-c">{options(used_c, 'Усі')}</select>
       </label>
       <button class="btn btn-ghost-dark e-reset" type="reset">Скинути</button>
     </form>
