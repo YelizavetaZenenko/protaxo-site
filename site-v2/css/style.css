@@ -138,14 +138,14 @@ h1 .l3 { color: var(--signal); }
 }
 .panel > div { padding: 22px 16px 24px 18px; }
 .panel > div + div { border-left: 1px solid var(--line-dark); }
-.panel dt { white-space: nowrap; font: 900 clamp(1rem, 1.68vw, 1.65rem)/1 var(--f-display); text-transform: uppercase; color: var(--white); margin-bottom: 8px; }
-.panel dt .ico { display: block; width: 40px; height: 40px; margin-bottom: 16px; color: var(--signal); }
+.panel dt { display: flex; align-items: center; gap: .4em; white-space: nowrap; font: 900 clamp(1rem, 1.5vw, 1.35rem)/1 var(--f-display); text-transform: uppercase; color: var(--white); margin-bottom: 8px; }
+.panel dt .ico { flex: none; width: 1.35em; height: 1.35em; color: var(--signal); }
 .panel dd { white-space: nowrap; font-size: clamp(.82rem, 1.05vw, .97rem); line-height: 1.4; color: var(--on-dark); }
 
 /* підписи мають уміщатися в один рядок, тому на вужчих екранах колонок менше */
 @media (max-width: 1240px) {
   .panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .panel dt { font-size: clamp(1.1rem, 3.4vw, 1.95rem); }
+  .panel dt { font-size: clamp(1.1rem, 3vw, 1.95rem); }
   .panel > div:nth-child(3) { border-left: 0; }
   .panel > div:nth-child(n+3) { border-top: 1px solid var(--line-dark); }
   .panel dd { font-size: clamp(.84rem, 2.1vw, 1rem); }
