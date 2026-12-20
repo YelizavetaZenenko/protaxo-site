@@ -181,6 +181,7 @@ def plural(n):
     return f'{n} товари' if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else f'{n} товарів'
 
 
+CUR_PAGE = ' aria-current="page"'
 VAT = '<p class="p-vat">Ціни вказано з&nbsp;ПДВ. Наявність і строк доставки підтверджуємо телефоном.</p>'
 
 
@@ -221,6 +222,15 @@ def groups_page(data, head, tail):
                 url=BASE + 'shop.html', body=body, **shop_common(tail))
 
 
+def catalog(data, slug=''):
+    """Кнопка «Каталог»: список груп, що випадає."""
+    rows = [(g['slug'], g['name'], len(g['items'])) for g in data['groups']]
+    rows.append((ALL_SLUG, 'Усі товари', sum(n for _, _, n in rows)))
+    return ('<details class="g-cat"><summary><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>Каталог</summary><ul>'
+            + ''.join(f'<li><a href="shop/{u}.html"{CUR_PAGE if u == slug else ""}>{esc(t)} <span>{n}</span></a></li>' for u, t, n in rows)
+            + '</ul></details>')
+
+
 def list_page(title, slug, items, data, head, tail, by_cat=False):
     """Сторінка групи або всіх товарів: пошук, швидкі фільтри, картки."""
     url = BASE + f'shop/{slug}.html'
@@ -237,13 +247,13 @@ def list_page(title, slug, items, data, head, tail, by_cat=False):
             order = sorted(count, key=lambda t: (t == 'Інші', t == 'Універсальні', -count[t]))
             chips = ('<div class="p-chips" id="p-chips" role="group" aria-label="Швидкий фільтр"><button type="button" data-tag="" aria-pressed="true">Усі</button>'
                      + ''.join(f'<button type="button" data-tag="{esc(t)}" aria-pressed="false">{esc(t)} <span>{count[t]}</span></button>' for t in order) + '</div>')
-    nav = ''.join(f'<a href="shop/{g["slug"]}.html"{" aria-current=" + chr(34) + "page" + chr(34) if g["slug"] == slug else ""}>{esc(g["name"])}</a>' for g in data['groups'])
     body = f'''<section class="section paper p-page">
   <div class="wrap">
     <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="shop.html">Магазин</a><span aria-hidden="true">/</span><span>{esc(title)}</span></nav>
     <div class="sec-head g-head">
       <h1>{esc(title)}</h1>
     </div>
+    {catalog(data, slug)}
     <form class="e-tools p-tools{"" if by_cat else " p-tools-2"}" role="search" method="get">
       <label class="e-field e-q"><span>{"Пошук товару" if by_cat else "Пошук у цій групі"}</span>
         <input type="search" name="q" id="p-q" placeholder="Назва, модель або артикул" autocomplete="off">
@@ -259,7 +269,6 @@ def list_page(title, slug, items, data, head, tail, by_cat=False):
     </ul>
     <p class="p-more"><button class="btn btn-ghost-dark" type="button" id="p-more" hidden>Показати ще</button></p>
     <p class="e-empty" id="p-none" hidden>Нічого не знайдено. Зателефонуйте — підкажемо: <a href="tel:+380962322363">+380 96 232 23 63</a>.</p>
-    <nav class="g-nav" aria-label="Групи товарів"><h2>Інші групи</h2>{nav}</nav>
   </div>
 </section>
 
@@ -348,6 +357,7 @@ def product_page(p, data, head, tail):
     body = f'''<section class="section paper p-page">
   <div class="wrap">
     <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="shop.html">Магазин</a><span aria-hidden="true">/</span>{group_link}</nav>
+    {catalog(data, group["slug"] if group else "")}
     <div class="p-top">
       {gallery}
       <div class="p-info">

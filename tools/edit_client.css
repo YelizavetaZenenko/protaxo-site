@@ -1,0 +1,4 @@
+.lc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 16px; background: #fff; color: #001c26; border-bottom: 2px solid #001c26; font: 600 1rem/1.4 sans-serif; }
+.lc button { min-height: 44px; padding: 8px 18px; border: 0; background: #001c26; color: #fff; font: inherit; cursor: pointer; }
+.lc button:disabled { opacity: .45; cursor: default; }
+.ed-strip button.ed-link, #a-logout { display: none !important; }

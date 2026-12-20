@@ -12,10 +12,11 @@
   const list = $('#p-list'), q = $('#p-q');
   if (list && q) {
     const c = $('#p-c') || { value: '' }, chips = [...document.querySelectorAll('#p-chips button')], count = $('#p-count'), none = $('#p-none');
-    const cards = [...list.children], more = $('#p-more'), STEP = 48;
+    const more = $('#p-more'), STEP = 48;
+    let cards = [...list.children];
     let limit = STEP, tag = '';
     const norm = s => s.toLowerCase().replace(/[’'`ʼ]/g, '').replace(/\s+/g, ' ').trim();
-    const texts = cards.map(li => norm(li.dataset.search));
+    let texts = cards.map(li => norm(li.dataset.search));
     const params = new URLSearchParams(location.search);
     q.value = params.get('q') || '';
     c.value = params.get('c') || '';
@@ -41,6 +42,11 @@
       if (tag) p.set('t', tag);
       history.replaceState(null, '', p.toString() ? '?' + p : location.pathname);
     };
+    list.addEventListener('shop:refresh', () => { // після правок у режимі редагування
+      cards = [...list.children];
+      texts = cards.map(li => norm(li.dataset.search));
+      apply();
+    });
     const restart = () => { limit = STEP; apply(); };
     q.addEventListener('input', restart);
     c.addEventListener?.('change', restart);
@@ -54,6 +60,26 @@
     q.form.addEventListener('submit', e => { e.preventDefault(); restart(); });
     q.form.addEventListener('reset', () => { tag = ''; setTimeout(restart); });
     apply();
+  }
+
+  /* ---------- режим редагування: лише після входу в адмінпанель ---------- */
+  const me = document.currentScript?.src;
+  try {
+    if (me && (sessionStorage.getItem('protaxo-admin-token') || localStorage.getItem('protaxo-admin-token'))) {
+      document.head.append(Object.assign(document.createElement('script'), { src: me.replace('shop.js', 'shop-edit.js') }));
+    }
+  } catch { /* сховище вимкнено */ }
+
+  /* ---------- випадаючий каталог груп ---------- */
+  const cat = $('.g-cat');
+  if (cat) {
+    document.addEventListener('click', e => { if (!cat.contains(e.target)) cat.open = false; });
+    cat.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !cat.open) return;
+      cat.open = false;
+      cat.querySelector('summary').focus();
+    });
+    cat.addEventListener('focusout', e => { if (e.relatedTarget && !cat.contains(e.relatedTarget)) cat.open = false; });
   }
 
   /* ---------- галерея товару ---------- */

@@ -101,6 +101,11 @@ async function signIn() {
     msg.textContent = '';
     $('#a-auth').hidden = true; $('#a-app').hidden = false; $('#a-user').hidden = false;
     render();
+    // перехід із кнопок на сторінках магазину
+    const params = new URLSearchParams(location.search), slug = params.get('edit');
+    if (slug && data.products.some(p => p.slug === slug)) openEditor(slug);
+    else if (params.has('new')) openEditor();
+    history.replaceState(null, '', location.pathname);
   } catch (e) {
     msg.textContent = e.message;
     if (e.status === 401) forget();
