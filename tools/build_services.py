@@ -88,7 +88,7 @@ def service_page(s, services, group, head, tail):
       <aside class="e-facts">
         <dl>
           {facts}
-          <div><dt>Оплата</dt><dd>Готівка, картка, безготівка з&nbsp;ПДВ</dd></div>
+          <div><dt>Ціни</dt><dd>Усі з&nbsp;ПДВ</dd></div>
         </dl>
         {CALL}
         <a class="e-back" href="prices.html">Усі ціни</a>
