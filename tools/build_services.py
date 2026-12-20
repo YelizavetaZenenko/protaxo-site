@@ -14,7 +14,7 @@ import sys
 from build_errors import ROOT, BASE, SLUG_RE, esc, page, shell, ul
 
 CALL = ('<a class="btn btn-signal" href="tel:+380962322363"><svg class="ico" aria-hidden="true">'
-        '<use href="#i-call"/></svg>+38 096 232 23 63</a>')
+        '<use href="#i-call"/></svg>+380 96 232 23 63</a>')
 
 
 def read(name):

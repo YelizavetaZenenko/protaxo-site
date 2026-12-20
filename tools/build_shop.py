@@ -154,9 +154,9 @@ def list_page(data, head, tail):
     <ul class="p-list" id="p-list">
       {''.join(card(p) for p in prods)}
     </ul>
-    <p class="e-empty" id="p-none" hidden>Нічого не знайдено. Зателефонуйте — підкажемо: <a href="tel:+380962322363">+38 096 232 23 63</a>.</p>'''
+    <p class="e-empty" id="p-none" hidden>Нічого не знайдено. Зателефонуйте — підкажемо: <a href="tel:+380962322363">+380 96 232 23 63</a>.</p>'''
     else:
-        tools = '<p class="e-empty">Каталог наповнюється. Про наявність товарів питайте телефоном: <a href="tel:+380962322363">+38 096 232 23 63</a>.</p>'
+        tools = '<p class="e-empty">Каталог наповнюється. Про наявність товарів питайте телефоном: <a href="tel:+380962322363">+380 96 232 23 63</a>.</p>'
     body = f'''<section id="shop" class="section paper">
   <div class="wrap">
     <div class="sec-head">

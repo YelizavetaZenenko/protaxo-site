@@ -129,7 +129,7 @@ def list_page(data, head, tail):
     <ul class="e-list" id="e-list">
       {''.join(card(e) for e in errs)}
     </ul>
-    <p class="e-empty" id="e-empty" hidden>Нічого не знайдено. Спробуйте інший код чи назву або зателефонуйте нам: <a href="tel:+380962322363">+38 096 232 23 63</a>.</p>
+    <p class="e-empty" id="e-empty" hidden>Нічого не знайдено. Спробуйте інший код чи назву або зателефонуйте нам: <a href="tel:+380962322363">+380 96 232 23 63</a>.</p>
   </div>
 </section>
 
@@ -176,7 +176,7 @@ def error_page(e, data, head, tail):
           <div><dt>Категорія</dt><dd>{esc(e["category"])}</dd></div>
           <div><dt>Оновлено</dt><dd>{esc(e.get("updated", ""))}</dd></div>
         </dl>
-        <a class="btn btn-signal" href="tel:+380962322363"><svg class="ico" aria-hidden="true"><use href="#i-call"/></svg>+38 096 232 23 63</a>
+        <a class="btn btn-signal" href="tel:+380962322363"><svg class="ico" aria-hidden="true"><use href="#i-call"/></svg>+380 96 232 23 63</a>
         <a class="e-back" href="errors.html">← Усі помилки</a>
       </aside>
     </div>

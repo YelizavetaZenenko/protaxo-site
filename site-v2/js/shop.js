@@ -140,7 +140,7 @@
         Object.assign(document.createElement('a'), { href: 'https://t.me/+380962322363', textContent: 'Telegram', target: '_blank', rel: 'noopener' }),
         ' і вставте повідомлення в чат.');
     } catch {
-      msg.textContent = 'Не вдалося скопіювати. Зателефонуйте нам: +38 096 232 23 63.';
+      msg.textContent = 'Не вдалося скопіювати. Зателефонуйте нам: +380 96 232 23 63.';
     }
   });
 
