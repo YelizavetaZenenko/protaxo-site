@@ -19,10 +19,11 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SITE = REPO / 'site-v2'
 TOOLS = REPO / 'tools'
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8123
+PORT = next((int(a) for a in sys.argv[1:] if a.isdigit()), 8123)
 HOSTS = {f'localhost:{PORT}', f'127.0.0.1:{PORT}'}
 SAVED = ['site-v2/data/shop.json', 'site-v2/images/shop']  # лише це змінює й публікує редактор
 LOCK = threading.RLock()
+HIDDEN = getattr(subprocess, 'CREATE_NO_WINDOW', 0)  # у фоні git і збірка не мають блимати вікнами
 
 HEAD = ('<script>sessionStorage.setItem("protaxo-admin-token","local")</script>'
         '<link rel="stylesheet" href="/__local.css"><script src="/__local.js" defer></script>')
@@ -35,11 +36,11 @@ REPLACE = [
 
 
 def git(*args):
-    return subprocess.run(['git', *args], cwd=REPO, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=180)
+    return subprocess.run(['git', *args], cwd=REPO, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=180, creationflags=HIDDEN)
 
 
 def rebuild():
-    r = subprocess.run([sys.executable, '-X', 'utf8', str(REPO / 'tools' / 'build_site.py')], cwd=REPO, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    r = subprocess.run([sys.executable, '-X', 'utf8', str(REPO / 'tools' / 'build_site.py')], cwd=REPO, capture_output=True, text=True, encoding='utf-8', errors='replace', creationflags=HIDDEN)
     if r.returncode:
         raise RuntimeError((r.stderr or r.stdout).strip())
 
@@ -213,7 +214,8 @@ def main():
         server = Server(('127.0.0.1', PORT), Handler)
     except OSError:
         print('Редактор уже запущено, відкриваю його в браузері.')
-        webbrowser.open(url)
+        if '--no-browser' not in sys.argv:
+            webbrowser.open(url)
         return
     print('Готую сторінки…')
     rebuild()
