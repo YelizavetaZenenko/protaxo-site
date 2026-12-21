@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / 'site-v2'
 BASE = 'https://yelizavetazenenko.github.io/protaxo-site/'
-STATIC_PAGES = ['', 'prices.html', 'qr.html', 'errors.html', 'shop.html', 'contacts.html']
+STATIC_PAGES = ['', 'prices.html', 'qr.html', 'smart2.html', 'errors.html', 'shop.html', 'contacts.html']
 SLUG_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 
 esc = lambda s: html.escape(str(s or ''), quote=True)

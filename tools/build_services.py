@@ -65,6 +65,7 @@ def service_page(s, services, group, head, tail):
     sections = ''.join(f'<h2>{esc(x["h"])}</h2>{ul(x["items"])}' for x in s['sections'])
     faq = ''.join(f'<h3>{esc(q)}</h3><p>{nb(a)}</p>' for q, a in s['faq'])
     priced = not group.get('consult')
+    more = f'<p><a href="{s["more"][0]}">{esc(s["more"][1])}</a></p>' if s.get('more') else ''
     facts = rows_html(group['rows']) if priced else '<div><dt>Ціна</dt><dd>Після консультації, залежить від авто</dd></div>'
     others = ''.join(
         f'<li class="e-card"><a href="services/{o["slug"]}.html"><span class="e-title">{esc(o["name"])}</span>'
@@ -80,6 +81,7 @@ def service_page(s, services, group, head, tail):
       <article class="e-article">
         <p>{nb(s["intro"])}</p>
         {sections}
+        {more}
         <h2>Часті запитання</h2>
         <div class="s-faq">{faq}</div>
         <h2>Де ми працюємо</h2>
