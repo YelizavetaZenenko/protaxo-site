@@ -73,6 +73,16 @@
   /* ---------- випадаючий каталог груп ---------- */
   const cat = $('.g-cat');
   if (cat) {
+    // список уміщується на екрані під кнопкою, а щойно сторінку гортають — згортається
+    const menu = cat.querySelector('ul');
+    let openedAt = 0;
+    cat.addEventListener('toggle', () => {
+      if (!cat.open) return;
+      openedAt = window.scrollY;
+      const room = window.innerHeight - cat.querySelector('summary').getBoundingClientRect().bottom - 20;
+      menu.style.maxHeight = Math.max(room, 180) + 'px';
+    });
+    window.addEventListener('scroll', () => { if (cat.open && Math.abs(window.scrollY - openedAt) > 30) cat.open = false; }, { passive: true });
     document.addEventListener('click', e => { if (!cat.contains(e.target)) cat.open = false; });
     cat.addEventListener('keydown', e => {
       if (e.key !== 'Escape' || !cat.open) return;
