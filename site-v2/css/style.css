@@ -482,6 +482,11 @@ body:has(.viewer[open]) { overflow: hidden; }
 /* ---------- Анімації: лише якщо користувач не вимкнув рух ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  /* логотип у шапці: один раз при відкритті сторінки */
+  .lm-gear, .lm-needle { transform-origin: 100px 100px; }
+  .lm-gear { animation: lm-gear 1.8s var(--ease-out) backwards; }
+  .lm-scale { animation: lm-scale 1.1s .2s ease-out backwards; }
+  .lm-needle { transform: rotate(-25deg); animation: lm-needle 1.8s .2s ease-in-out backwards; }
   .js h1 span { animation: rise .7s var(--ease-out) backwards; }
   .js h1 .l2 { animation-delay: .08s; }
   .js h1 .l3 { animation-delay: .16s; }
@@ -489,6 +494,9 @@ body:has(.viewer[open]) { overflow: hidden; }
   .reveal { opacity: 0; transform: translateY(16px) scale(.97); transition: opacity .4s var(--ease-out), transform .45s var(--ease-back); transition-delay: var(--d, 0ms); }
   .reveal.in { opacity: 1; transform: none; }
 }
+@keyframes lm-gear { from { transform: rotate(-360deg); } to { transform: rotate(0deg); } }
+@keyframes lm-scale { from { stroke-dasharray: 0 214; } }
+@keyframes lm-needle { 0% { transform: rotate(-135deg); } 55% { transform: rotate(130deg); } 85% { transform: rotate(-35deg); } 100% { transform: rotate(-25deg); } }
 @keyframes rise { from { opacity: 0; transform: translateY(.35em); } }
 @keyframes sweep { from { transform: rotate(-95deg); } }
 @media (prefers-reduced-motion: reduce) {
