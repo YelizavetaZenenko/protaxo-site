@@ -4019,21 +4019,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "komplekt-dlia-avtomatychnoho-vymiriuvannia-w-do-optimo",
-      "name": "Комплект для автоматичного вимірювання W (до OPTIMO)",
-      "category": "Обладнання для майстерні",
-      "price": null,
-      "availability": "order",
-      "sku": "7949087",
-      "brand": "",
-      "description": "Комплект, з яким коефіцієнт W вимірюється автоматично. Працює з програматором Optimo.",
-      "specs": [],
-      "images": [
-        "images/shop/komplekt-dlia-avtomatychnoho-vymiriuvannia-w-do-optimo-1.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "skaner-dlia-takhokart",
       "name": "Сканер для тахокарт",
       "category": "Обладнання для майстерні",
