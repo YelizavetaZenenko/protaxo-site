@@ -3749,26 +3749,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "4g-e-toll-sent-prystrii-avtomatychnoi-oplaty-dorih",
-      "name": "4G Е-Toll + SENT пристрій автоматичної оплати доріг",
-      "category": "Обладнання для майстерні",
-      "price": 11673,
-      "availability": "order",
-      "sku": "",
-      "brand": "",
-      "description": "Версія з 4G-зв’язком для e-TOLL і SENT-GEO у Польщі. Під’єднується до бортової мережі та працює сама: водій їде, а дані для оплати передаються автоматично.\n\ne-TOLL обов’язковий для транспорту з дозволеною масою понад 3,5 т (зокрема легкового з причепом) і для всіх автобусів. Акаунт компанії створюють на etoll.gov.pl.\n\nЯкщо живлення зникне, пристрій підтримає батарея 130 мА·год. Через RS-232 можна додати датчики палива або температури.",
-      "specs": [
-        "Вбудовані GPS та GSM антени: Забезпечують стабільний зв’язок та точне визначення розташування",
-        "Захист від перенапруг: Посилений захист від перенапруг у бортовій мережі автомобіля"
-      ],
-      "images": [
-        "images/shop/4g-e-toll-sent-prystrii-avtomatychnoi-oplaty-dorih-1.webp",
-        "images/shop/4g-e-toll-sent-prystrii-avtomatychnoi-oplaty-dorih-2.webp",
-        "images/shop/4g-e-toll-sent-prystrii-avtomatychnoi-oplaty-dorih-3.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "can-bus-interfeis",
       "name": "CAN-BUS інтерфейс",
       "category": "Обладнання для майстерні",
