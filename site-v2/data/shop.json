@@ -3989,21 +3989,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "puanson-dlia-plastykovykh-plomb",
-      "name": "Пуансон для пластикових пломб",
-      "category": "Обладнання для майстерні",
-      "price": 3714,
-      "availability": "order",
-      "sku": "2221310000322",
-      "brand": "",
-      "description": "Змінна твердосплавна вставка для пломбіратора. Залишає відбиток на пластикових пломбах.",
-      "specs": [],
-      "images": [
-        "images/shop/puanson-dlia-plastykovykh-plomb-1.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "skaner-dlia-takhokart",
       "name": "Сканер для тахокарт",
       "category": "Обладнання для майстерні",
