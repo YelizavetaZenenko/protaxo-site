@@ -3728,27 +3728,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "zchytuvach-ts-pro",
-      "name": "Зчитувач TS Pro",
-      "category": "Зчитувачі та програми",
-      "price": null,
-      "availability": "order",
-      "sku": "",
-      "brand": "",
-      "description": "TS Pro маленький, але самостійний: має своє живлення і слот для картки водія, тому дані можна зняти будь-де. Картку читає напряму або через тахограф.\n\nФайли записуються на знімну microSD. Її можна вставити в телефон і надіслати дані в офіс.\n\nУ комплекті безкоштовна програма Tachospeed Viewer. Вона показує керування, іншу роботу, готовність, відпочинок і невідомі періоди за добу (час UTC), зберігає файл DDD та експортує в CSV. Працює лише з TS Pro.",
-      "specs": [
-        "Працює з операційними системами: Windows 10/8.1/8",
-        "SDK (бібліотека ПЗ): сумісність з PC / SC, CT-API, Proprietary API",
-        "Працює зі стандартними драйверами: CCID, PC / SC, WHQL"
-      ],
-      "images": [
-        "images/shop/zchytuvach-ts-pro-1.webp",
-        "images/shop/zchytuvach-ts-pro-2.webp",
-        "images/shop/zchytuvach-ts-pro-3.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "can-bus-interfeis",
       "name": "CAN-BUS інтерфейс",
       "category": "Обладнання для майстерні",
