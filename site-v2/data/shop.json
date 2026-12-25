@@ -4019,23 +4019,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "takho-taimer-tachotimer3",
-      "name": "Тахо Таймер TachoTimer3",
-      "category": "Обладнання для майстерні",
-      "price": 4606,
-      "availability": "order",
-      "sku": "",
-      "brand": "",
-      "description": "Таймер для водія, якому треба трохи проїхати під час паузи: посунутися в черзі чи заторі. Він стежить, щоб у кожній хвилині відпочинку було більше, ніж руху, і звуком підказує, коли зупинитися.\n\nЦе помічник, а не заміна правил: за режим праці та відпочинку відповідає водій.",
-      "specs": [],
-      "images": [
-        "images/shop/takho-taimer-tachotimer3-1.webp",
-        "images/shop/takho-taimer-tachotimer3-2.webp",
-        "images/shop/takho-taimer-tachotimer3-3.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "vdo-workshoptab2-prohramator-takhohrafiv",
       "name": "VDO WorkshopTab2 — програматор тахографів",
       "category": "Обладнання для майстерні",
