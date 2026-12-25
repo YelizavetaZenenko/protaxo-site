@@ -3651,21 +3651,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "prohramne-zabezpechennia-tachospeed-rozshyrennia-na-odyn-kompiuter",
-      "name": "Програмне забезпечення Tachospeed: розширення на один комп’ютер (серверна версія)",
-      "category": "Зчитувачі та програми",
-      "price": null,
-      "availability": "order",
-      "sku": "2221350000139",
-      "brand": "Tachospeed",
-      "description": "Розширення серверної версії Tachospeed ще на одне робоче місце. Потрібне, коли з даними тахографів працюють кілька людей на різних комп’ютерах.\n\nПеред замовленням назвіть версію своєї програми.",
-      "specs": [],
-      "images": [
-        "images/shop/prohramne-zabezpechennia-tachospeed-rozshyrennia-na-odyn-kompiuter-1.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "zchytuvach-optac",
       "name": "Зчитувач OPTAC",
       "category": "Зчитувачі та програми",
