@@ -3836,21 +3836,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "plombirator-dlia-svyntsevykh-plomb",
-      "name": "Пломбіратор для свинцевих пломб",
-      "category": "Обладнання для майстерні",
-      "price": 3256,
-      "availability": "order",
-      "sku": "2221310000216",
-      "brand": "",
-      "description": "Обтискає свинцеві пломби, наприклад на тросі датчика. Потрібен кожному, хто пломбує тахографи.",
-      "specs": [],
-      "images": [
-        "images/shop/plombirator-dlia-svyntsevykh-plomb-1.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "prylad-gps-speed-sender-tacho-motion",
       "name": "Прилад GPS speed sender Tacho Motion",
       "category": "Обладнання для майстерні",
