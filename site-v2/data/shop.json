@@ -5484,7 +5484,7 @@
       "slug": "kliuch-korotkyi",
       "name": "Ключ короткий",
       "category": "Запчастини до тахографів",
-      "price": null,
+      "price": 150,
       "availability": "order",
       "sku": "2221402000056",
       "brand": "",
@@ -5495,7 +5495,7 @@
       "images": [
         "images/shop/kliuch-korotkyi-1.webp"
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-25"
     },
     {
       "slug": "komplekt-3-pin",
