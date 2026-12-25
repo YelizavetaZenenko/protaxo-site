@@ -3651,21 +3651,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "prohramne-zabezpechennia-tachospeed-rozshyrenyi-kontrolnyi-modul",
-      "name": "Програмне забезпечення Tachospeed: розширений контрольний модуль",
-      "category": "Зчитувачі та програми",
-      "price": null,
-      "availability": "order",
-      "sku": "2221350000115",
-      "brand": "Tachospeed",
-      "description": "Додатковий модуль для Tachospeed із розширеним контролем. Tachospeed зберігає дані тахографів і карток водіїв та допомагає їх перевіряти.\n\nНапишіть, яка версія програми у вас уже є, — підтвердимо, чи підійде модуль.",
-      "specs": [],
-      "images": [
-        "images/shop/prohramne-zabezpechennia-tachospeed-rozshyrenyi-kontrolnyi-modul-1.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "prohramne-zabezpechennia-tachospeed-rozshyrennia-na-odyn-kompiuter",
       "name": "Програмне забезпечення Tachospeed: розширення на один комп’ютер (серверна версія)",
       "category": "Зчитувачі та програми",
