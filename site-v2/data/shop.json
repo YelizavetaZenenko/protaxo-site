@@ -3379,21 +3379,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "kryshka-dsrc-stoneridge",
-      "name": "Кришка DSRC Stoneridge",
-      "category": "Антени й модулі DSRC",
-      "price": 936,
-      "availability": "order",
-      "sku": "",
-      "brand": "Stoneridge",
-      "description": "Кришка для модуля DSRC виробництва Stoneridge.",
-      "specs": [],
-      "images": [
-        "images/shop/kryshka-dsrc-stoneridge-1.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "kryshka-dsrc-vdo",
       "name": "Кришка DSRC VDO",
       "category": "Антени й модулі DSRC",
