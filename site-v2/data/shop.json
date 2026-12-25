@@ -3816,26 +3816,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "e-toll-sent-prystrii-avtomatychnoi-oplaty-dorih-2g",
-      "name": "Е-Toll + SENT пристрій автоматичної оплати доріг 2G",
-      "category": "Обладнання для майстерні",
-      "price": 10081,
-      "availability": "order",
-      "sku": "",
-      "brand": "",
-      "description": "Пристрій 2G для польських систем e-TOLL і SENT-GEO. Стоїть в автомобілі постійно й сам передає координати, тож водієві не треба вмикати застосунок перед платною дорогою.\n\nКому потрібен e-TOLL:\n\n• вантажівкам і автопоїздам понад 3,5 т\n• автобусам будь-якої маси\n• легковим із причепом, якщо разом вони важать понад 3,5 т\n\nСпершу зареєструйте компанію й автомобіль на etoll.gov.pl.\n\nМає резервну батарею 130 мА·год і порт RS-232, до якого можна під’єднати датчик палива чи температури.",
-      "specs": [
-        "Вбудовані GPS та GSM антени: Забезпечують стабільний зв’язок та точне визначення розташування",
-        "Захист від перенапруг: Посилений захист від перенапруг у бортовій мережі автомобіля"
-      ],
-      "images": [
-        "images/shop/e-toll-sent-prystrii-avtomatychnoi-oplaty-dorih-2g-1.webp",
-        "images/shop/e-toll-sent-prystrii-avtomatychnoi-oplaty-dorih-2g-2.webp",
-        "images/shop/e-toll-sent-prystrii-avtomatychnoi-oplaty-dorih-2g-3.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "prylad-gps-speed-sender-tacho-motion",
       "name": "Прилад GPS speed sender Tacho Motion",
       "category": "Обладнання для майстерні",
