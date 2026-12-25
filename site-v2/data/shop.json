@@ -3469,21 +3469,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "prylad-dlia-zchytuvannia-digifob-2",
-      "name": "Прилад для зчитування Digifob 2",
-      "category": "Зчитувачі та програми",
-      "price": 5349,
-      "availability": "order",
-      "sku": "",
-      "brand": "",
-      "description": "Кишеньковий Digifob 2 показує дані з картки водія просто на екрані. Водій бачить свій час роботи, диспетчер може швидко його перевірити.\n\nЩо всередині:\n\n• OLED-екран і дві кнопки\n• акумулятор, який заряджається через USB, та індикатор заряду\n• під’єднання до комп’ютера, де прилад працює як зчитувач карток\n• міцний корпус",
-      "specs": [],
-      "images": [
-        "images/shop/prylad-dlia-zchytuvannia-digifob-2-1.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "vdo-link-fleet",
       "name": "VDO Link Fleet",
       "category": "Зчитувачі та програми",
