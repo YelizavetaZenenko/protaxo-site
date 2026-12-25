@@ -3784,21 +3784,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "e-toll-prystrii-avtomatychnoi-oplaty-dorih",
-      "name": "Е-Toll пристрій автоматичної оплати доріг",
-      "category": "Обладнання для майстерні",
-      "price": 6367,
-      "availability": "order",
-      "sku": "",
-      "brand": "",
-      "description": "Пристрій для оплати проїзду платними дорогами Польщі в системі e-TOLL. Він передає місце автомобіля через супутникову навігацію та мобільний інтернет, а система рахує плату.\n\nІнтернет на перший рік уже входить у ціну.",
-      "specs": [],
-      "images": [
-        "images/shop/e-toll-prystrii-avtomatychnoi-oplaty-dorih-1.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "prylad-gps-speed-sender-tacho-motion",
       "name": "Прилад GPS speed sender Tacho Motion",
       "category": "Обладнання для майстерні",
