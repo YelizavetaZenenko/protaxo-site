@@ -2457,21 +2457,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "peretvoriuvach-impulsiv",
-      "name": "Перетворювач імпульсів",
-      "category": "Адаптери й перетворювачі",
-      "price": 2630,
-      "availability": "order",
-      "sku": "2221332000157",
-      "brand": "",
-      "description": "Приймає наявний в автомобілі сигнал швидкості й переводить його у формат, зрозумілий тахографу. Виручає там, де звичайний датчик не встановити.\n\nДля Actia 028, Kienzle 1318, VR 8400 і VR 2400.",
-      "specs": [],
-      "images": [
-        "images/shop/peretvoriuvach-impulsiv-1.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "peretvoriuvach-napruhy-12-24-v",
       "name": "Перетворювач напруги 12/24 V",
       "category": "Адаптери й перетворювачі",
