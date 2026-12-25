@@ -4004,21 +4004,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "puanson-dlia-svyntsevykh-plomb",
-      "name": "Пуансон для свинцевих пломб",
-      "category": "Обладнання для майстерні",
-      "price": 3714,
-      "availability": "order",
-      "sku": "2221310000339",
-      "brand": "",
-      "description": "Вставка для пломбіратора, що робить відбиток на свинцевій пломбі.",
-      "specs": [],
-      "images": [
-        "images/shop/puanson-dlia-svyntsevykh-plomb-1.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "vdo-workshoptab2-prohramator-takhohrafiv",
       "name": "VDO WorkshopTab2 — програматор тахографів",
       "category": "Обладнання для майстерні",
