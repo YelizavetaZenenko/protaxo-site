@@ -3711,23 +3711,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "zchytuvach-takhohrafiv-ta-chip-kart-tacho5safe",
-      "name": "Зчитувач тахографів та чіп-карт Tacho5Safe",
-      "category": "Зчитувачі та програми",
-      "price": null,
-      "availability": "order",
-      "sku": "",
-      "brand": "",
-      "description": "Tacho5Safe зчитує дані цифрових тахографів і карток водіїв.\n\nТочну комплектацію й сумісність із вашим тахографом підтвердимо перед замовленням.",
-      "specs": [],
-      "images": [
-        "images/shop/zchytuvach-takhohrafiv-ta-chip-kart-tacho5safe-1.webp",
-        "images/shop/zchytuvach-takhohrafiv-ta-chip-kart-tacho5safe-2.webp",
-        "images/shop/zchytuvach-takhohrafiv-ta-chip-kart-tacho5safe-3.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "can-bus-interfeis",
       "name": "CAN-BUS інтерфейс",
       "category": "Обладнання для майстерні",
