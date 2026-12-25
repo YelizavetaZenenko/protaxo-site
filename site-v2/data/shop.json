@@ -3666,21 +3666,6 @@
       "updated": "2026-12-20"
     },
     {
-      "slug": "prohramne-zabezpechennia-tachospeed-rozshyrennia-na-odyn-transportnyi-zasib",
-      "name": "Програмне забезпечення Tachospeed: розширення на один транспортний засіб",
-      "category": "Зчитувачі та програми",
-      "price": null,
-      "availability": "order",
-      "sku": "2221350000108",
-      "brand": "Tachospeed",
-      "description": "Розширює ліцензію Tachospeed на ще один автомобіль. Зручно, коли автопарк росте: доплачуєте лише за нову машину.\n\nЩоб підібрати правильне розширення, нам потрібна версія вашої програми.",
-      "specs": [],
-      "images": [
-        "images/shop/prohramne-zabezpechennia-tachospeed-rozshyrennia-na-odyn-transportnyi-zasib-1.webp"
-      ],
-      "updated": "2026-12-20"
-    },
-    {
       "slug": "zchytuvach-optac",
       "name": "Зчитувач OPTAC",
       "category": "Зчитувачі та програми",
